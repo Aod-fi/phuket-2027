@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phuket zusammen</title>
+<meta name="description" content="Strände, Lokale und Ausflüge auf Phuket im Januar, mit Karte und Merkliste.">
+<meta name="claude:search" content="Reiseführer für Freunde für Phuket im Januar 2027 mit Aods Favoriten, 73 gut bewerteten Orten, Inselkarte, Öffnungszeiten, Merkliste zum Teilen per WhatsApp und Hinweisen zu Einreise, Fahrten und Wetter. Auch: Phuket-Guide, Restaurants Rawai, Kata, Nai Harn.">
+<meta name="theme-color" content="#0b7480">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071d20);--ink:light-dark(#0b2a2e,#eaf6f5);--soft:light-dark(#48656a,#a3c0c1);--line:light-dark(#cfe0e0,#214247);--fill:light-dark(#e9f5f4,#0e2c30);--sea:light-dark(#0b7480,#063a42);--sea2:light-dark(#2f97a1,#0a4b55);--land:light-dark(#ffe3a0,#4b5a45);--wood:light-dark(#c9d98f,#36543f);--road:light-dark(#e2a94c,#8a8055);--sun:light-dark(#ffcf4a,#f2bd35);--pink:light-dark(#c9174f,#ff7d9f);--onpink:light-dark(#fff,#33000f);--link:light-dark(#0a6570,#7fd6dc);--strand:#0067b8;--essen:#d0164f;--aktiv:#13713a;--blick:#6d35a0;--markt:#a34a00;--cafe:#00747c;--tab:calc(62px + env(safe-area-inset-bottom))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Anuphan,"Segoe UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:var(--tab)}
+h1,h2,h3,p,ul,dl,dd{margin:0}h1,h2,h3{font-family:Anuphan,system-ui,sans-serif;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(42px,6.500vw,76px);font-weight:700;line-height:1;letter-spacing:-.025em}h2{font-size:clamp(25px,3.200vw,34px);font-weight:700;letter-spacing:-.015em}h3{font-size:19px;font-weight:600;line-height:1.25}
+.w{max-width:1200px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left))}.band{padding-block:clamp(34px,5vw,64px)}.alt{background:var(--fill)}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button,.btn,input{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 14px}
+button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600}
+.main{background:var(--sun);border-color:var(--sun);color:#2b2000}
+.k{font-size:15.5px;color:var(--soft)}.t{font-size:15.5px;font-weight:600;color:var(--pink)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* Leiste: unten am Handy, oben am Computer */
+#tabs{position:fixed;inset:auto 0 0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+#tabs a{flex:1;display:grid;justify-items:center;align-content:center;gap:1px;height:61px;color:var(--soft);text-decoration:none;font-size:13.5px;font-weight:600}
+#tabs a[aria-current]{color:var(--ink);box-shadow:inset 0 4px var(--sun)}#n:not(:empty){background:var(--pink);color:var(--onpink);border-radius:10px;padding:0 6px;margin-left:4px;font-size:12.5px}
+/* Start */
+.hero{background:var(--sea);color:#fff;display:grid}
+.hero .in{padding:26px 16px 20px}.hero p{margin-top:12px;max-width:44ch;font-size:18px}.hero .a{margin-top:18px}.hero .btn:not(.main){color:var(--ink)}
+.hero .m{height:min(86vw,400px);position:relative;border-top:6px solid var(--sun)}
+.a{display:flex;flex-wrap:wrap;gap:8px}
+.map{position:relative;background:var(--sea);overflow:hidden}.m svg.karte,.map svg.karte{display:block;width:100%;height:100%;user-select:none}
+.karte text{font:600 14px Anuphan,sans-serif;fill:light-dark(#0b2a2e,#fff);paint-order:stroke;stroke:light-dark(#ffffffe0,#071d20e0);stroke-width:4px;text-anchor:middle;pointer-events:none}
+.karte .ort{fill:light-dark(#5b4a1c,#cfd8c8);font-weight:400;font-size:13px}
+.pin{cursor:pointer}.pin circle{stroke:#fff;stroke-width:2}.pin.fav circle{stroke:var(--sun);stroke-width:4}.pin .nr{fill:#fff;stroke:none;font-weight:700;font-size:15px}
+.kat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.kat button{display:grid;grid-template-columns:1fr 58px;align-items:center;text-align:left;padding:12px 8px 12px 14px;border-radius:16px;border:0;color:#fff;font-weight:400;line-height:1.25;gap:4px}.kat b{font-size:18px;font-weight:600;display:block;hyphens:auto;overflow-wrap:anywhere}.kat svg{width:58px;height:104px}.kat svg use{opacity:.32}
+.karten{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,290px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -16px 0;padding:2px 16px 14px;scroll-padding:16px;scrollbar-width:thin}
+.fk{scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}.fk>svg{width:100%;height:132px;background:var(--sea);display:block;cursor:pointer}.fk .in{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1;gap:5px}.fk .a{margin-top:auto;padding-top:10px}
+.st{font-weight:600;white-space:nowrap}.st i{color:light-dark(#b26a00,#ffc93d);font-style:normal}.st small{font-weight:400;font-size:15px;color:var(--soft)}
+.auf{color:light-dark(#0c6b32,#7fdc9f);font-weight:600}.zug{color:var(--pink);font-weight:600}
+.tipps{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px}.tipps button{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 14px;text-align:left;font-weight:400;justify-content:initial}.tipps b{font-size:18px;font-weight:600}.tipps .k{grid-column:1/-1}
+.th{font-weight:400;color:var(--soft)}
+.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 56px}
+.reihe{display:grid;grid-template-columns:96px 1fr;gap:0 16px;margin-top:14px}.reihe>*{padding-block:9px;border-top:1px solid var(--line);margin:0}.reihe dt{font-weight:600}
+.zu{border-left:6px solid var(--pink);padding:4px 0 4px 18px;max-width:80ch}.zu p{margin-top:6px}
+/* Orte */
+#orte{height:calc(100dvh - var(--tab));display:flex;flex-direction:column}
+.f{padding:10px 16px 8px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.f .z{display:flex;gap:8px;align-items:center}.f input[type=search]{flex:1}.f .z .k{flex:1}.f select{font:inherit;font-size:15.500px;color:inherit;background:var(--bg);border:0;min-height:36px;font-weight:600;max-width:50%}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.chips button{flex:none;padding:5px 13px;font-size:16px;font-weight:500;border-radius:22px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #fff;flex:none}
+#orte .map{flex:1}#orte .map svg.karte{touch-action:none;cursor:grab}
+.zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px;justify-items:end}.zoom button{background:#fff;color:#0b2a2e;border:0;min-width:44px}
+#card{position:absolute;left:12px;right:12px;bottom:12px;background:var(--bg);border-radius:18px;padding:16px;box-shadow:0 6px 24px #0006;max-height:70%;overflow:auto;max-width:460px}
+#card .x{position:absolute;right:6px;top:6px;border:0;padding:0;width:44px;font-size:22px}#card h3{padding-right:44px}
+#list{overflow:auto;padding:0 16px 24px;flex:1}.o{border-bottom:1px solid var(--line)}
+.o summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px}.o summary::-webkit-details-marker{display:none}.o summary p,.o summary .k{grid-column:1/-1;margin:0}.o .mehr{padding-bottom:16px}
+.mehr p{margin-top:4px}.mehr .a{margin-top:10px}.src{font-size:15px;color:var(--soft)}.src a{display:inline-block;padding:4px 0;margin-right:12px}
+.merk[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--onpink)}.merk[aria-pressed=true] svg{fill:currentColor}
+#orte[data-m=karte] #list,#orte[data-m=liste] .map{display:none}
+/* Praktisch */
+.col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px;margin-top:22px}.col p{margin-top:5px}
+.satz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 40px;margin-top:16px}.satz button{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 0;display:block;text-align:left;font-weight:400}.satz b{display:block;font-size:26px;line-height:1.35}
+dialog{border:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--sun);color:#2b2000;padding:24px}dialog[open]{display:grid;place-content:center;text-align:center;gap:16px}dialog b{font-size:clamp(46px,13vw,130px);line-height:1.3;overflow-wrap:anywhere}dialog p{font-size:20px}dialog button{justify-self:center;background:#2b2000;color:#fff;border:0}
+#toast{position:fixed;left:50%;bottom:calc(var(--tab) + 14px);translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;z-index:30;width:max-content;max-width:90vw}
+#geteilt{background:var(--sun);color:#2b2000}#geteilt .w{padding-block:16px;display:grid;gap:10px}#geteilt button{background:#2b2000;color:#fff;border:0;justify-self:start}
+footer{background:var(--sea);color:#fff}
+@media(min-width:900px){
+ body{padding-bottom:0}:root{--tab:0px}#tabs{position:sticky;inset:0 0 auto;border:0;border-bottom:1px solid var(--line);justify-content:center;gap:8px;padding:0}#tabs a{flex:none;display:flex;align-items:center;gap:8px;height:55px;padding:0 18px;font-size:17px}
+ .hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(660px,calc(100vh - 130px))}.hero .in{align-self:center;padding:40px 40px 40px max(24px,calc((100vw - 1168px)/2))}.hero .m{height:auto;border-top:0;border-left:8px solid var(--sun)}.hero .m svg{position:absolute;inset:0}
+ .kat{grid-template-columns:repeat(6,1fr)}.kat button{grid-template-columns:1fr;justify-items:start;padding:16px}.kat svg{width:100%;height:130px}.karten{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);grid-auto-columns:auto;overflow:visible;margin-inline:0;padding-inline:0}#mliste{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+ #orte{height:calc(100vh - 56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr}#orte .map{grid-row:1/3;grid-column:1;display:block!important}#orte .f{grid-column:2;grid-row:1}#orte #list{grid-column:2;display:block!important}.chips{flex-wrap:wrap;overflow:visible}#modus{display:none}#list .an{background:var(--fill);margin-inline:-16px;padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style></head><body>
+<nav id="tabs" aria-label="Bereiche">
+<a href="#start"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="10" r="4"/><path d="M12 2v1M4 10H3M21 10h-1M6 4l1 1M18 4l-1 1M2 18c3-2 5 2 8 0s5 2 8 0 3 0 4 0"/></svg>Start</a>
+<a href="#orte"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Orte</a>
+<a href="#merken"><svg class="i" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11z"/></svg><span>Merkliste<span id="n"></span></span></a>
+<a href="#wissen"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.1"/></svg>Praktisch</a></nav>
+<div id="geteilt" hidden><div class="w"><p id="gtext"></p><button id="gnehmen">Auf meine Merkliste</button></div></div>
+<main>
+<section id="start">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="insel" viewBox="350 0 2400 5400"><path id="umriss"/></symbol></svg>
+ <div class="hero"><div class="in"><h1>Phuket im Januar</h1><p id="intro"></p><div class="a"><a class="btn main" href="#orte">Karte öffnen</a></div></div><div class="m"><svg class="karte" id="hero" role="img" aria-label="Karte des Südens mit Aods fünf Favoriten"></svg></div></div>
+ <div class="band" style="padding-bottom:0"><div class="w"><h2>Worauf habt ihr Lust?</h2><div class="kat" id="kat"></div></div></div>
+ <div class="band" style="padding-bottom:0" id="favoriten"><div class="w"><h2>Aods Favoriten</h2><div class="karten" id="favs"></div></div></div>
+ <div class="band"><div class="w"><h2>Geheimtipps, die auch Thais mögen</h2><p class="k" style="margin-top:6px">Mindestens 200 Google-Bewertungen und Hinweise auf viele einheimische Gäste.</p><ul class="tipps" id="tipps"></ul><button id="allethai" style="margin-top:16px"></button></div></div>
+ <div class="band alt"><div class="w zwei"><div><h2>Im Januar los</h2><dl class="reihe" id="termine"></dl><p class="k" style="margin-top:12px">Mehr im <a href="https://www.evephuket.com/events/calendar/january-2027/">Veranstaltungskalender</a>.</p></div><div><h2>Wetter und Meer</h2><dl class="reihe"><dt>Tag</dt><dd>um 32 Grad, <a href="https://weatherspark.com/m/149059/1/Average-Weather-in-January-at-Phuket-International-Airport-Thailand">selten Regen</a></dd><dt>Nacht</dt><dd>um 23 Grad</dd><dt>Wasser</dt><dd>um 28 Grad</dd><dt>Sonne weg</dt><dd>gegen 18:25 Uhr</dd></dl><div id="wetter"></div></div></div></div>
+ <div class="band"><div class="w"><div class="zu"><h3>Freedom Beach und Nui Beach sind zu</h3><p>Freedom Beach ist seit 11. August 2026 gesperrt, ein Termin für die Öffnung steht nicht fest (<a href="https://www.explera.co.th/blog/2026-11-11-phuket-freedom-beach-closure-reclaim-access-agent-guide/">Stand November</a>). Nui Beach wurde im Juli geräumt und wird bewacht (<a href="https://www.phuket101.net/nui-beach/">Stand August</a>). Viele Reiseführer empfehlen beide noch.</p></div></div></div>
+</section>
+<section id="orte" data-m="karte" hidden aria-label="Karte und Orte">
+ <div class="f"><div class="z"><input type="search" id="q" placeholder="Ort oder Gericht suchen" aria-label="Ort oder Gericht suchen"><button id="modus">Liste</button></div><div class="chips" id="chips"></div><div class="z"><p class="k" id="zahl" aria-live="polite"></p><select id="sort" aria-label="Sortieren"><option value="nah">Nah an Rawai</option><option value="gut">Beste Bewertung</option><option value="viel">Meiste Bewertungen</option></select></div></div>
+ <div class="map"><svg class="karte" id="svg" role="img" aria-label="Karte von Phuket. Alle Orte stehen auch in der Liste."></svg><div class="zoom"><button id="zin" aria-label="Näher heran">+</button><button id="zout" aria-label="Weiter weg">−</button><button id="zsued">Süden</button><button id="zall">Insel</button><button id="ich" hidden>Wo bin ich?</button></div><div id="card" hidden></div></div>
+ <div id="list"></div>
+</section>
+<section id="merken" hidden><div class="band"><div class="w"><h2>Merkliste</h2><p style="margin-top:8px;max-width:62ch">Merkt euch Orte mit dem Herz und schickt die Auswahl in die WhatsApp-Gruppe. Dort seht ihr schnell, was alle wollen. Gespeichert wird nur auf diesem Gerät.</p><div class="a" id="teilen" style="margin-top:16px"><a class="btn main" id="wa" target="_blank" rel="noopener">An WhatsApp senden</a><button id="kopie">Text kopieren</button><button id="mkarte">Auf der Karte</button></div><div class="karten" id="mliste"></div></div></div></section>
+<section id="wissen" hidden>
+ <div class="band"><div class="w"><h2>Vor dem Flug</h2><div class="col">
+ <div><h3>Einreisekarte TDAC</h3><p>Pflicht und kostenlos, frühestens drei Tage vor der Ankunft. Nur auf <a href="https://tdac.immigration.go.th">tdac.immigration.go.th</a> ausfüllen, manche andere Seiten verlangen Geld. Den QR-Code auch offline speichern.</p></div>
+ <div><h3>30 Tage ohne Visum</h3><p>So lange dürft ihr mit deutschem Pass bleiben, seit 15. September 2026. Der Pass muss noch sechs Monate gültig sein (<a href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/thailandsicherheit-201558">Auswärtiges Amt</a>).</p></div>
+ <div><h3>E-Zigaretten zu Hause lassen</h3><p>Einfuhr und Besitz sind strafbar, auch bei Einweg-Vapes.</p></div></div></div></div>
+ <div class="band alt"><div class="w"><h2>Unterwegs auf der Insel</h2><div class="col">
+ <div><h3>Vom Flughafen in den Süden</h3><p>Mit Grab nach Rawai <a href="https://phuketexpatguide.com/blog/phuket-airport-transfer-guide/">650 bis 850 Baht</a>, 50 bis 70 Minuten. Der Smart Bus kostet 100 Baht, der <a href="https://phuketsmartbus.com/timetable">letzte fährt um 17:30 Uhr</a>.</p></div>
+ <div><h3>Roller</h3><p>Nötig sind ein Führerschein mit Motorradklasse und der internationale dazu. Der Autoführerschein <a href="https://phuketexpatguide.com/blog/phuket-motorcycle-licence-guide/">reicht nicht</a>, dann droht auch Ärger mit der Versicherung.</p></div>
+ <div><h3>Longtail-Boote</h3><p>Der Preis gilt pro Boot, nicht pro Person. Vor dem Einsteigen Ziel, Dauer und Preis klären (<a href="https://phuketexpatguide.com/blog/phuket-longtail-boat-guide/">Preise 2026</a>).</p></div>
+ <div><h3>Tempel</h3><p>Schultern und Knie bedecken, Schuhe vor der Halle ausziehen.</p></div>
+ <div><h3>Baden</h3><p>Bei roter Flagge nicht ins Wasser. Nach Kontakt mit Quallen raus und zur Strandwache, sie hat Essig.</p></div>
+ <div><h3>Notfall</h3><p>Rettungsdienst <a href="tel:1669">1669</a>, Touristenpolizei <a href="tel:1155">1155</a>.</p></div></div></div></div>
+ <div class="band"><div class="w"><h2>Zum Zeigen im Lokal</h2><p class="k" style="margin-top:6px">Antippen, dann erscheint der Satz groß.</p><div class="satz" id="satz"></div></div></div>
+ <footer><div class="w band"><p style="max-width:78ch">Aufgenommen sind nur Orte mit mindestens 4,4 Sternen und mehr als 50 Bewertungen bei Google. Bewertungen, Preise und Zeiten sind vom <span id="stand"></span>, an Feiertagen können sie abweichen. „Bei Thais beliebt“ stützt sich auf das thailändische Portal Wongnai, wo auch gute Lokale oft nur um 4,0 liegen, und auf Berichte über einheimisches Publikum. Karte: © OpenStreetMap-Mitwirkende, Overture Maps.</p><p id="ver" style="margin-top:10px"></p></div></footer>
+</section></main>
+<dialog id="gross"><b lang="th" id="gt"></b><p id="gd"></p><button id="gz">Schließen</button></dialog><div id="toast" role="status" hidden></div>
+<!-- Alle Inhalte hier pflegen. Keine Unterkünfte, Buchungen, Reisedaten oder Telefonnummern von Personen eintragen. -->
+<script type="application/json" id="trip-data">/*DATA*/</script>
+<script type="application/json" id="map-data">/*MAP*/</script>
+<script>
+{
+const D=JSON.parse(document.getElementById("trip-data").textContent),G=JSON.parse(document.getElementById("map-data").textContent);
+const $=i=>document.getElementById(i),P=D.orte,by=Object.fromEntries(P.map(p=>[p.id,p]));
+// Als eigene Webseite gibt es zusätzlich Offline-Betrieb, Standort, Vorhersage und Teilen per Link.
+const WEB=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
+const ART={strand:"Strände",essen:"Essen",cafe:"Cafés",aktiv:"Ausflüge",blick:"Aussicht und Tempel",markt:"Märkte"},RAWAI=[7.7745,98.3265];
+const e=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const load=()=>{try{return JSON.parse(localStorage.getItem("phuket-merk"))||[]}catch{return[]}};
+let merk=new Set(load().filter(i=>by[i])),filter="",sort="nah",sel=null,ich=null,v={x:0,y:0,s:1};
+const km=p=>Math.hypot((p.lat-RAWAI[0])*110.6,(p.lng-RAWAI[1])*110.3);
+const ORD={nah:(a,b)=>km(a)-km(b),gut:(a,b)=>b.google-a.google||b.anzahl-a.anzahl,viel:(a,b)=>b.anzahl-a.anzahl};P.sort(ORD.nah);
+const zahl=n=>n.toLocaleString("de-DE"),stern=p=>`<span class="st"><i>★</i> ${p.google.toFixed(1).replace(".",",")} <small>(${zahl(p.anzahl)})</small></span>`;
+/* Öffnungszeiten nach der Uhr auf Phuket */
+const min=s=>{const[h,m]=s.split(":");return h*60+ +(m||0)},TAGE=["Mo","Di","Mi","Do","Fr","Sa","So"];
+const uhr=m=>{if(m===1440)return"24";m%=1440;return Math.floor(m/60)+(m%60?":"+String(m%60).padStart(2,"0"):"")};
+const phuket=(d=new Date())=>{const u=new Date(d.getTime()+7*36e5);return{t:(u.getUTCDay()+6)%7,m:u.getUTCHours()*60+u.getUTCMinutes()}};
+const teile=z=>z==="zu"?[]:z==="24h"?[[0,1440]]:z.split(",").map(x=>{const[a,b]=x.split("-").map(min);return[a,b<=a?b+1440:b]});
+function offen(p){if(!p.zeiten)return null;const{t,m}=phuket(),h=teile(p.zeiten[t]),g=teile(p.zeiten[(t+6)%7]);if(p.zeiten[t]==="24h")return{auf:1,s:"Immer zugänglich"};
+ for(const[a,b]of g)if(m+1440<b)return{auf:1,s:"Offen bis "+uhr(b)+" Uhr"};for(const[a,b]of h)if(m>=a&&m<b)return{auf:1,s:"Offen bis "+uhr(b)+" Uhr"};
+ for(let i=0;i<8;i++){const n=teile(p.zeiten[(t+i)%7]).find(x=>i||x[0]>m);if(n)return{auf:0,s:"Zu, öffnet "+(i===0?"um ":i===1?"morgen um ":TAGE[(t+i)%7]+" um ")+uhr(n[0])+" Uhr"}}return null}
+const status=p=>{const o=offen(p);return o?`<span class="${o.auf?"auf":"zug"}">${o.s}</span>`:""};
+const woche=p=>{if(!p.zeiten||p.zeiten[0]==="24h")return"";const f=z=>z==="zu"?"zu":z.split(",").map(x=>x.replace("-"," bis ")).join(" und ")+" Uhr",g=[];p.zeiten.forEach((z,i)=>{const l=g.at(-1);l&&l.z===z?l.b=i:g.push({a:i,b:i,z})});return`<p class="k">${g.map(x=>(x.a===0&&x.b===6?"Täglich":x.a===x.b?TAGE[x.a]:TAGE[x.a]+(x.b===x.a+1?" und ":" bis ")+TAGE[x.b])+" "+f(x.z)).join(", ")}</p>`};
+const dist=p=>km(p)<1?"In Rawai":(km(p)<10?km(p).toFixed(1).replace(".",","):Math.round(km(p)))+" km Luftlinie ab Rawai";
+const such=p=>p.suche||p.thai+" ภูเก็ต",maps=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(such(p));
+const herz='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11z"/></svg>';
+const mb=p=>`<button class="merk" data-merk="${p.id}" aria-pressed="${merk.has(p.id)}" aria-label="${e(p.name)} merken">${herz}<span>${merk.has(p.id)?"Gemerkt":"Merken"}</span></button>`;
+const kopf=p=>`<h3><i class="dot" style="background:var(--${p.art})"></i> ${e(p.name)}</h3>`;
+const punkt=s=>s?e(s)+".":"";
+const mehr=p=>`${p.beliebt?`<p class="t">Bei Thais beliebt: ${e(p.beliebt)}</p>`:""}${woche(p)}<p class="k">${punkt(p.praktisch)} ${dist(p)}.</p>`;
+const akt=(p,k)=>`<div class="a">${mb(p)}${k?`<button data-karte="${p.id}">Karte</button>`:""}<a class="btn" href="${e(maps(p))}" target="_blank" rel="noopener">Google Maps</a>${p.thai?`<button data-gross="${p.id}">Dem Fahrer zeigen</button>`:""}</div>`;
+const src=p=>!p.quellen.length?"":`<p class="src">Quellen: ${p.quellen.map(q=>`<a href="${e(q[1])}" target="_blank" rel="noopener">${e(q[0])}</a>`).join("")}</p>`;
+let tt;const toast=t=>{$("toast").textContent=t;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,2600)};
+/* Karte */
+const X=lo=>(lo-98.2)*1e4,Y=la=>(8.25-la)*1e4,pa=(a,z)=>a.map(r=>"M"+r.map(p=>p.join(" ")).join("L")+z).join("");
+const LAB=[["Rawai",7.785,98.325],["Chalong",7.838,98.343],["Phuket Town",7.878,98.398],["Patong",7.901,98.303],["Kata",7.824,98.304],["Kamala",7.952,98.29],["Thalang",8.02,98.333],["Flughafen",8.108,98.312],["Pa Khlok",8.012,98.4]];
+const grund=svg=>{const ns='vector-effect="non-scaling-stroke"';svg.innerHTML=`<g class="g"><path d="${pa(G.land,"Z")}" fill="var(--land)" stroke="var(--sea2)" stroke-width="7" ${ns} paint-order="stroke"/><path d="${pa(G.wood,"Z")}" fill="var(--wood)"/><g fill="none" stroke="var(--road)" stroke-linejoin="round"><path d="${pa(G.tertiary,"")}" ${ns}/><path d="${pa(G.secondary,"")}" stroke-width="1.8" ${ns}/><path d="${pa(G.primary,"")}" stroke-width="2.6" ${ns}/></g></g><g class="lab"></g><g class="pins"></g>`};
+const rahmen=(svg,a)=>{const W=svg.clientWidth,H=svg.clientHeight;return{s:Math.min(W/(X(a[3])-X(a[2])),H/(Y(a[0])-Y(a[1]))),x:(X(a[2])+X(a[3]))/2,y:(Y(a[0])+Y(a[1]))/2}};
+function male(svg,v,L,o={}){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const T=(la,lo)=>[(X(lo)-v.x)*v.s+W/2,(Y(la)-v.y)*v.s+H/2];
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.querySelector(".g").setAttribute("transform",`translate(${W/2-v.x*v.s} ${H/2-v.y*v.s}) scale(${v.s})`);
+ const box=[],frei=(x,y,n,muss)=>{const w=n.length*4+4,b=[x-w,y-14,x+w,y+4];if(!muss&&(b[0]<0||b[2]>W||box.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1])))return 0;box.push(b);return 1};
+ const pt=L.map(p=>[p,...T(p.lat,p.lng)]);for(const[,x,y]of pt)box.push([x-9,y-9,x+9,y+9]);
+ let h="";
+ let t="";pt.sort((a,b)=>(a[0].id===sel)-(b[0].id===sel)||!!a[0].fav-!!b[0].fav);
+ for(const[p,x,y]of pt){const s=p.id===sel&&!o.namen,r=s?13:p.fav?11:v.s>.22?9:7;h+=`<g class="pin${p.fav?" fav":""}" data-id="${p.id}"><title>${e(p.name)}</title><circle cx="${x}" cy="${y}" r="${r}" style="fill:var(--${p.art})"/></g>`}
+ for(const[p,x,y]of[...pt].reverse()){const s=p.id===sel&&!o.namen,muss=o.namen||s;if(muss||p.fav||v.s>.45){for(const[dy,dx]of[[-18,0],[28,0]])if(frei(x,y+dy,p.name,0)){t+=`<text x="${x}" y="${y+dy}">${e(p.name)}</text>`;break}else if(dy>0&&muss){const w=p.name.length*4+6;t+=`<text x="${Math.min(W-w,Math.max(w,x))}" y="${y-18}">${e(p.name)}</text>`}}}
+ svg.querySelector(".lab").innerHTML=LAB.map(l=>{const q=T(l[1],l[2]);return frei(q[0],q[1],l[0],0)?`<text class="ort" x="${q[0]}" y="${q[1]}">${l[0]}</text>`:""}).join("");
+ if(ich){const q=T(...ich);h+=`<circle cx="${q[0]}" cy="${q[1]}" r="9" fill="#1a73ff" stroke="#fff" stroke-width="3"/>`}
+ svg.querySelector(".pins").innerHTML=h+t;
+}
+const svg=$("svg"),hero=$("hero");grund(svg);grund(hero);
+const favs=D.favoriten.map(i=>by[i]);
+new ResizeObserver(()=>male(hero,rahmen(hero,[7.752,7.84,98.268,98.352]),favs,{namen:1})).observe(hero);
+const zeig=()=>{const s=$("q").value.trim().toLowerCase();return P.filter(p=>(!filter||(filter==="fav"?p.fav:filter==="thai"?p.beliebt:filter==="auf"?offen(p)?.auf:filter==="merk"?merk.has(p.id):p.art===filter))&&(!s||[p.name,p.thai,p.text,p.praktisch,ART[p.art]].join(" ").toLowerCase().includes(s))).sort(ORD[sort])};
+const draw=()=>male(svg,v,zeig());
+const fit=a=>{Object.assign(v,rahmen(svg,a));draw()},insel=()=>fit([7.72,8.25,98.24,98.47]),sued=()=>fit([7.735,7.86,98.27,98.41]);
+const alle=L=>{const a=L.map(p=>p.lat),o=L.map(p=>p.lng),r=Math.max(.018,(Math.max(...a)-Math.min(...a))*.35);fit([Math.min(...a)-r,Math.max(...a)+r,Math.min(...o)-r,Math.max(...o)+r])};
+function liste(){const L=zeig();$("zahl").textContent=L.length===1?"1 Ort":L.length+" Orte";
+ $("list").innerHTML=L.map(p=>`<details class="o" id="o-${p.id}"${p.id===sel?" open":""}><summary>${kopf(p)}${stern(p)}<p>${e(p.text)}</p><span class="k">${status(p)||punkt(p.praktisch)||ART[p.art]}</span></summary><div class="mehr">${mehr(p)}${akt(p,1)}${src(p)}</div></details>`).join("")||`<p style="padding:24px 0">Kein Ort passt zu dieser Auswahl.</p>`;
+ $("chips").innerHTML=[["","Alle"],["fav","Aods Favoriten"],["auf","Jetzt offen"],["thai","Bei Thais beliebt"],...Object.entries(ART),["merk","Gemerkt"]].map(([a,n])=>`<button data-f="${a}" aria-pressed="${a===filter}">${ART[a]?`<i class="dot" style="background:var(--${a})"></i>`:""}${n}</button>`).join("")}
+const zu=()=>{sel=null;$("card").hidden=true};
+function karte(p){sel=p.id;$("card").innerHTML=`${kopf(p)}<p>${stern(p)} &nbsp;${status(p)}</p><p>${e(p.text)}</p><div class="mehr">${mehr(p)}${akt(p)}</div><button class="x" id="zu" aria-label="Schließen">×</button>`;$("card").hidden=false;$("card").scrollTop=0;
+ document.querySelectorAll(".o").forEach(o=>o.open=o.id==="o-"+p.id);if(matchMedia("(min-width:900px)").matches){const o=$("o-"+p.id);if(o)$("list").scrollTop=o.offsetTop-$("list").offsetTop}draw()}
+const modus=m=>{$("orte").dataset.m=m;$("modus").textContent=m==="karte"?"Liste":"Karte";if(m==="karte")draw()};
+function hin(p){if(!zeig().includes(p)){filter="";$("q").value=""}liste();geh("orte");modus("karte");v.s=Math.max(v.s,.32);v.x=X(p.lng);v.y=Y(p.lat)+70/v.s;karte(p)}
+/* Listen auf Start und Merkliste */
+const zeile=p=>`<article class="fk"><svg viewBox="${X(p.lng)-150} ${Y(p.lat)-72} 300 144" preserveAspectRatio="xMidYMid slice" data-karte="${p.id}" role="img" aria-label="Lage von ${e(p.name)}"><use href="#umriss" fill="var(--land)" stroke="var(--sea2)" stroke-width="7" paint-order="stroke"/><use href="#wald" fill="var(--wood)"/><use href="#strassen" fill="none" stroke="var(--road)" stroke-width="2.5"/><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="11" style="fill:var(--${p.art})" stroke="#fff" stroke-width="4"/></svg><div class="in">${kopf(p)}<div>${stern(p)}</div><p>${e(p.text)}</p><p class="k">${status(p)||punkt(p.praktisch)}</p><div class="a">${mb(p)}<button data-karte="${p.id}">Ansehen</button></div></div></article>`;
+$("umriss").setAttribute("d",pa(G.land,"Z"));document.querySelector("#insel").insertAdjacentHTML("beforeend",`<path id="wald" d="${pa(G.wood,"Z")}"/><path id="strassen" d="${pa(G.primary,"")+pa(G.secondary,"")+pa(G.tertiary,"")}"/>`);
+$("intro").textContent=`Aods Favoriten im Süden und ${P.length-D.favoriten.length} weitere Orte auf der ganzen Insel. Alle mit mindestens 4,4 Sternen bei Google.`;
+$("kat").innerHTML=Object.entries(ART).map(([a,n])=>{const L=P.filter(p=>p.art===a);return`<button data-kat="${a}" style="background:var(--${a})"><span><b lang="de">${n==="Aussicht und Tempel"?"Aussicht, Tempel":n}</b>${L.length} Orte</span><svg viewBox="350 0 2400 5400" aria-hidden="true"><use href="#umriss" fill="#fff"/>${L.map(p=>`<circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="105" fill="#ffcf4a" stroke="#0b2a2e" stroke-width="22"/>`).join("")}</svg></button>`}).join("");
+$("favs").innerHTML=favs.map(zeile).join("");
+const thai=P.filter(p=>p.beliebt&&!p.fav);
+$("tipps").innerHTML=thai.filter(p=>p.anzahl>=200&&["essen","markt","strand"].includes(p.art)).sort(ORD.gut).slice(0,8).map(p=>`<li><button data-karte="${p.id}"><b><i class="dot" style="background:var(--${p.art})"></i> ${e(p.name)}</b>${stern(p)}<span class="k">${e(p.text)}</span></button></li>`).join("");
+$("allethai").textContent=`Alle ${P.filter(p=>p.beliebt).length} Orte ansehen, die Thais mögen`;
+$("termine").innerHTML=D.termine.map(t=>`<dt>${e(t[0])}</dt><dd>${e(t[1])}</dd>`).join("");
+$("satz").innerHTML=D.saetze.map((s,i)=>`<button data-satz="${i}"><b lang="th">${s[0]}</b><strong>${s[1]}</strong><br>${e(s[2])}</button>`).join("");
+$("stand").textContent=D.stand;$("ver").textContent="Version "+D.version;
+const teiltext=()=>{const L=P.filter(p=>merk.has(p.id));return"Meine Phuket-Auswahl:\n"+L.map(p=>"• "+p.name+" ("+ART[p.art]+")").join("\n")+(WEB?"\n\n"+location.origin+location.pathname+"?m="+L.map(p=>p.id).join(","):"")};
+function merkliste(){const L=P.filter(p=>merk.has(p.id));$("n").textContent=L.length||"";$("teilen").hidden=!L.length;$("mliste").innerHTML=L.map(zeile).join("")||`<div><p>Noch nichts gemerkt.</p><p><a class="btn main" style="margin-top:12px" href="#orte">Orte ansehen</a></p></div>`;$("wa").href="https://wa.me/?text="+encodeURIComponent(teiltext())}
+const sichern=()=>{try{localStorage.setItem("phuket-merk",JSON.stringify([...merk]))}catch{}merkliste();if(filter==="merk"){liste();draw()}};
+/* Bereiche */
+const SEK=["start","orte","merken","wissen"];let da="";
+function sicht(id){if(!SEK.includes(id))id="start";if(id===da)return;const w=()=>{da=id;for(const s of SEK)$(s).hidden=s!==id;document.querySelectorAll("#tabs a").forEach(a=>a.hash==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0)};w()}
+function geh(id){if(id!==da)try{history.pushState(null,"","#"+id)}catch{}sicht(id)}
+addEventListener("popstate",()=>sicht(location.hash.slice(1)));
+document.addEventListener("click",ev=>{const t=ev.target.closest("a[href^='#'],button,[data-karte]");if(!t)return;const d=t.dataset;
+ if(d.kat||t.id==="allethai"){filter=d.kat||"thai";$("q").value="";zu();liste();geh("orte");modus(matchMedia("(min-width:900px)").matches?"karte":"liste");$("list").scrollTop=0;insel()}
+ else if(t.hash){ev.preventDefault();const id=t.hash.slice(1);if(document.startViewTransition&&id!==da)document.startViewTransition(()=>geh(id));else geh(id)}
+ else if(d.merk){const i=d.merk,an=!merk.has(i);an?merk.add(i):merk.delete(i);document.querySelectorAll(`[data-merk="${i}"]`).forEach(b=>{b.setAttribute("aria-pressed",an);b.querySelector("span").textContent=an?"Gemerkt":"Merken"});sichern();toast(by[i].name+(an?" ist gemerkt":" ist entfernt"))}
+ else if(d.karte)hin(by[d.karte]);
+ else if(d.gross||d.satz){const p=by[d.gross],s=D.saetze[d.satz];$("gt").textContent=p?p.thai:s[0];$("gd").textContent=p?p.name:s[1]+": "+s[2];$("gross").showModal()}
+ else if("f"in d){filter=d.f;zu();liste();draw()}});
+$("gz").onclick=()=>$("gross").close();$("sort").onchange=()=>{sort=$("sort").value;liste();$("list").scrollTop=0};
+$("modus").onclick=()=>modus($("orte").dataset.m==="karte"?"liste":"karte");
+$("q").oninput=()=>{zu();liste();draw()};
+$("card").addEventListener("click",ev=>{if(ev.target.id==="zu"){zu();draw()}});
+$("mkarte").onclick=()=>{filter="merk";$("q").value="";zu();liste();geh("orte");modus("karte");alle(zeig())};
+$("kopie").onclick=async()=>{const t=teiltext();try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)return toast("Kopieren ging nicht, bitte WhatsApp nehmen")}toast("Text ist kopiert")};
+/* Kartenbedienung */
+const zoom=(k,cx=svg.clientWidth/2,cy=svg.clientHeight/2)=>{const W=svg.clientWidth/2,h=svg.clientHeight/2,n=Math.min(1.6,Math.max(.05,v.s*k)),x=v.x+(cx-W)/v.s,y=v.y+(cy-h)/v.s;v.x=x-(cx-W)/n;v.y=y-(cy-h)/n;v.s=n;draw()};
+$("zin").onclick=()=>zoom(1.6);$("zout").onclick=()=>zoom(1/1.6);$("zall").onclick=insel;$("zsued").onclick=sued;
+const pt=new Map();let weg=0;const pos=(ev,s=svg)=>{const r=s.getBoundingClientRect();return[ev.clientX-r.left,ev.clientY-r.top]};
+svg.addEventListener("pointerdown",ev=>{pt.set(ev.pointerId,pos(ev));if(pt.size===1)weg=0});
+addEventListener("pointermove",ev=>{if(!pt.has(ev.pointerId))return;const o=pt.get(ev.pointerId),n=pos(ev);
+ if(pt.size===2){const q=[...pt].find(z=>z[0]!==ev.pointerId)[1],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(n[0]-q[0],n[1]-q[1]);if(a>0)zoom(b/a,(n[0]+q[0])/2,(n[1]+q[1])/2);weg=9}
+ else{weg+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(weg>4){v.x-=(n[0]-o[0])/v.s;v.y-=(n[1]-o[1])/v.s;draw()}}pt.set(ev.pointerId,n)});
+for(const t of["pointerup","pointercancel"])addEventListener(t,ev=>pt.delete(ev.pointerId));
+const treffer=(s,v,L,q)=>{let b=null,m=26;for(const p of L){const d=Math.hypot((X(p.lng)-v.x)*v.s+s.clientWidth/2-q[0],(Y(p.lat)-v.y)*v.s+s.clientHeight/2-q[1]);if(d<m){m=d;b=p}}return b};
+svg.addEventListener("click",ev=>{if(weg>4)return;const p=treffer(svg,v,zeig(),pos(ev));if(p){karte(p);const c=$("card"),y=(Y(p.lat)-v.y)*v.s+svg.clientHeight/2,frei=svg.clientHeight-c.offsetHeight-12;if(y>frei-24){v.y+=(y-frei/2)/v.s;draw()}}else{zu();draw()}});
+hero.addEventListener("click",ev=>{const p=treffer(hero,rahmen(hero,[7.752,7.84,98.268,98.352]),favs,pos(ev,hero));if(p)hin(p)});
+svg.addEventListener("wheel",ev=>{ev.preventDefault();zoom(Math.exp(-ev.deltaY*.0025),...pos(ev))},{passive:false});
+/* Nur als eigene Webseite */
+if(WEB){
+ for(const[r,h]of[["manifest","manifest.webmanifest"],["apple-touch-icon","icons/apple-touch-icon.png"],["icon","icons/icon-192.png"]]){const l=document.createElement("link");l.rel=r;l.href=h;document.head.append(l)}
+ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+ if(navigator.geolocation){$("ich").hidden=false;$("ich").onclick=()=>navigator.geolocation.getCurrentPosition(g=>{ich=[g.coords.latitude,g.coords.longitude];if(ich[0]<7.7||ich[0]>8.3||ich[1]<98.2||ich[1]>98.55)return toast("Du bist gerade nicht auf Phuket");v.x=X(ich[1]);v.y=Y(ich[0]);v.s=Math.max(v.s,.3);draw()},()=>toast("Standort ist nicht freigegeben"))}
+ fetch("https://api.open-meteo.com/v1/forecast?latitude=7.78&longitude=98.32&daily=temperature_2m_max,precipitation_probability_max&timezone=Asia%2FBangkok&forecast_days=5").then(r=>r.json()).then(w=>{$("wetter").innerHTML=`<h3 style="margin-top:22px">Vorhersage für Rawai</h3><dl class="reihe">${w.daily.time.map((t,i)=>`<dt>${new Date(t+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"})}</dt><dd>${Math.round(w.daily.temperature_2m_max[i])} Grad, Regen ${+w.daily.precipitation_probability_max[i]} %</dd>`).join("")}</dl>`}).catch(()=>{});
+ const g=(new URLSearchParams(location.search).get("m")||"").split(",").filter(i=>by[i]);
+ if(g.length){$("gtext").textContent="Mit dir geteilt: "+g.map(i=>by[i].name).join(", ");$("geteilt").hidden=false;$("gnehmen").onclick=()=>{g.forEach(i=>merk.add(i));sichern();$("geteilt").hidden=true;geh("merken")}}
+}
+merkliste();liste();sicht(location.hash.slice(1));
+new ResizeObserver(()=>{if(!svg.clientWidth)return;if(!svg.dataset.ok){svg.dataset.ok=1;if(!sel&&filter!=="merk")return insel()}draw()}).observe(svg);
+}
+</script></body></html>
