@@ -27,7 +27,8 @@ await Promise.all([["m",390,844,"light"],["d",1280,800,"light"],["md",390,844,"d
  await p.click('#tabs a[href="#wissen"]');await w8(600);await breit("wissen");await foto(9,1);await p.click("[data-satz='1']");await p.click("#gz");
  await p.click('#tabs a[href="#start"]');await w8(600);await p.click("#favs [data-ort='kata-beach']");await w8(600);ist("Favorit öffnet",(await p.textContent("#inhalt h2")).startsWith("Kata"));await p.goBack();await w8();ist("zurück zum Start",await p.isVisible("#start"));
  await p.goto("http://localhost:8099/?m=red-chair,kata-beach,xx");await w8(500);ist("geteilt",(await p.textContent("#gtext")).includes("Red Chair"));await p.click("#gnehmen");ist("übernommen",(await p.textContent("#n"))==="3");ist("Wetter",(await p.textContent("#wetter")).includes("32 Grad"));
+ await p.goto("http://localhost:8099/");await w8(500);await p.click('[data-kat="massage"]');await w8(700);ist("Rubrik Massagen",(await zahl())==="1 Ort · Massagen");
  await p.goto("http://localhost:8099/#orte/red-chair");await w8(600);ist("Direktlink",await p.locator(".det").count()===1);
- await w8(1200);await c.setOffline(true);await p.goto("http://localhost:8099/").catch(()=>0);await w8(500);ist("offline",await p.locator("#kat button").count()===6);
+ await w8(1200);await c.setOffline(true);await p.goto("http://localhost:8099/").catch(()=>0);await w8(500);ist("offline",await p.locator("#kat button").count()===7);
  console.log(n,o.filter(x=>!/ ok$/.test(x)).join(" | ")||"alles ok",o.length,"Prüfungen",[...new Set(err.filter(x=>!/ERR_|Failed to load/.test(x)))]);if(n==="m")console.log(o.join(", "));await c.close()}));
 await b.close();srv.close()})()

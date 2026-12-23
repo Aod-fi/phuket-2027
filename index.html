@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1719);--ink:light-dark(#142427,#ecf2f2);--soft:light-dark(#566668,#a5b5b6);--line:light-dark(#dfe6e6,#2a383a);--fill:light-dark(#f2f6f5,#182325);--acc:light-dark(#0b6670,#7fd0d6);--onacc:light-dark(#fff,#062a2e);--sea:light-dark(#bfdfe2,#15333a);--shore:light-dark(#9ccbd0,#1f4850);--land:light-dark(#f6f0df,#2b3633);--wood:light-dark(#dde8c8,#2f4438);--road:light-dark(#dccfae,#4c5750);--sun:light-dark(#ffcf4a,#f2bd35);--red:light-dark(#b3262f,#ff9a94);--green:light-dark(#0c6b32,#7fdc9f);
---strand:#1f6fb2;--essen:#c2453d;--cafe:#8a5a2b;--aktiv:#2f7d4f;--blick:#6b4fa0;--markt:#b06a00;--tab:calc(60px + env(safe-area-inset-bottom))}
+--strand:#1f6fb2;--essen:#c2453d;--cafe:#8a5a2b;--aktiv:#2f7d4f;--blick:#6b4fa0;--markt:#b06a00;--massage:#b03a7c;--tab:calc(60px + env(safe-area-inset-bottom))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Anuphan,"Segoe UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:var(--tab)}
@@ -33,7 +33,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .kat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 .kat button{position:relative;height:118px;border:0;border-radius:16px;overflow:hidden;padding:12px 14px;background:var(--fill);display:flex;flex-direction:column;align-items:start;justify-content:end;gap:0;text-align:left;line-height:1.25;font-weight:400}
 .kat b{font-size:18px;font-weight:600}.kat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kat .mit{color:#fff}.kat .mit::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 20%,#04191dd0)}.kat span,.kat b{position:relative;z-index:1}
-.kat>button:not(.mit){border:1px solid var(--line)}
+.kat>button:last-child:nth-child(odd){grid-column:1/-1}.kat>button:not(.mit){border:1px solid var(--line)}
 .karten{display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,270px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:16px -16px 0;padding:0 16px 12px;scroll-padding:16px;scrollbar-width:none}
 .fk{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:3px}.fk>button:first-child{border:0;padding:0;display:block;text-align:left;font-weight:400;background:none;width:100%;border-radius:16px}.fk .bild{display:block;height:170px;width:100%;border-radius:16px;object-fit:cover;background:var(--sea);margin-bottom:10px}
 .fk .merk{position:absolute;right:10px;top:10px;border:0;width:44px;padding:0;border-radius:50%}.fk .merk span{display:none}
@@ -71,7 +71,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padding:10px 0}footer li{font-size:15px;margin:4px 0}
 @media(min-width:900px){
  body{padding-bottom:0}:root{--tab:0px}#tabs{position:sticky;inset:0 0 auto;border:0;border-bottom:1px solid var(--line);justify-content:center;gap:8px;padding:0}#tabs a{flex:none;display:flex;align-items:center;gap:8px;height:55px;padding:0 18px;font-size:17px}
- .hero{min-height:min(540px,62vh)}.kat{grid-template-columns:repeat(6,1fr)}.kat button{height:170px}
+ .hero{min-height:min(540px,62vh)}.kat{grid-template-columns:repeat(7,1fr)}.kat>button:last-child:nth-child(odd){grid-column:auto}.kat button{height:170px}
  .karten{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;margin-inline:0;padding-inline:0;gap:20px}#mliste{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
  #orte{inset:56px 0 0;display:grid;grid-template-columns:minmax(380px,460px) 1fr;grid-template-rows:auto minmax(0,1fr)}.suche{position:static;padding:14px 16px 6px;border-right:1px solid var(--line)}.suche input,.suche .z button{box-shadow:none;border:1px solid var(--line)}.chips{flex-wrap:wrap}
  .map{position:relative;grid-area:1/2/3/3}.chips button{box-shadow:none}#satan,#masstab{bottom:16px}#masstab{left:84px}#blatt{position:static;height:auto!important;box-shadow:none;border-radius:0;border-right:1px solid var(--line)}#griff{pointer-events:none;min-height:40px;padding-top:6px}#griff::before,#griff svg{display:none}.zoom{bottom:16px}#filter{margin:auto;border-radius:20px}}
@@ -1744,7 +1744,7 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
    "id": "ni-massage",
    "name": "Ni Massage",
    "thai": "",
-   "art": "aktiv",
+   "art": "massage",
    "lat": 7.7692,
    "lng": 98.3151,
    "google": 4.7,
@@ -1761,7 +1761,6 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
    ],
    "text": "Massagesalon zwischen Nai Harn und Kap Promthep. Beliebt sind Thai-, Öl- und Fußmassagen.",
    "praktisch": "Termin auch online buchbar",
-   "sym": "massage",
    "quellen": []
   },
   {
@@ -2308,9 +2307,9 @@ const D=JSON.parse(document.getElementById("trip-data").textContent),G=JSON.pars
 const $=i=>document.getElementById(i),P=D.orte,by=Object.fromEntries(P.map(p=>[p.id,p]));
 // Als eigene Webseite gibt es zusätzlich Offline-Betrieb, Standort, Vorhersage und Teilen per Link.
 const WEB=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
-const ART={strand:"Strände",essen:"Essen",cafe:"Cafés",aktiv:"Ausflüge und Massage",blick:"Aussicht",markt:"Märkte"},RAWAI=[7.7745,98.3265],GRP={frueh:"Frühstück und Nudeln",thai:"Thai-Küche",fisch:"Fisch und Meeresfrüchte",abend:"Für den Abend"},NUR={fav:"Aods Favoriten",auf:"Jetzt offen",thai:"Bei Thais beliebt",merk:"Gemerkt"},SORT={nah:"Nah an Rawai",gut:"Beste Bewertung",viel:"Meiste Bewertungen"};
+const ART={strand:"Strände",essen:"Essen",cafe:"Cafés",aktiv:"Ausflüge",blick:"Aussicht",markt:"Märkte",massage:"Massagen"},RAWAI=[7.7745,98.3265],GRP={frueh:"Frühstück und Nudeln",thai:"Thai-Küche",fisch:"Fisch und Meeresfrüchte",abend:"Für den Abend"},NUR={fav:"Aods Favoriten",auf:"Jetzt offen",thai:"Bei Thais beliebt",merk:"Gemerkt"},SORT={nah:"Nah an Rawai",gut:"Beste Bewertung",viel:"Meiste Bewertungen"};
 const SYM={strand:"M12 4v16M4 12a8 8 0 0 1 16 0zM8 20h8",essen:"M8 4v16M5 4v4a3 3 0 0 0 6 0V4M17 20V4c-3 1-4 4-4 9h4",cafe:"M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M9 3v3M12.500 3v3",aktiv:"M3 15h18l-3 5H6zM12 15V4l6 8h-6",blick:"M2.500 19l6.500-11 4.500 7 2-3 6 7zM17.500 6v.1",massage:"M12 20c-5 0-9-3-9-8 3 0 5 1 6 3 0-4 1-7 3-10 2 3 3 6 3 10 1-2 3-3 6-3 0 5-4 8-9 8z",markt:"M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"},STERN="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z",HERZ="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11z";
-const ai=(a,z)=>`<span class="ai" style="background:var(--${a})"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${SYM[z||a]||STERN}"/></svg></span>`;
+const ai=a=>`<span class="ai" style="background:var(--${a})"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${SYM[a]||STERN}"/></svg></span>`;
 const e=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const load=()=>{try{return JSON.parse(localStorage.getItem("phuket-merk"))||[]}catch{return[]}};
 let merk=new Set(load().filter(i=>by[i])),art="",grp="",nur=new Set(),sort="nah",sel=null,ich=null,v={x:0,y:0,s:1};
@@ -2331,7 +2330,7 @@ const dist=p=>km(p)<1?"In Rawai":(km(p)<10?km(p).toFixed(1).replace(".",","):Mat
 const such=p=>p.suche||p.thai+" ภูเก็ต",maps=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(such(p));
 const herz='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11z"/></svg>';
 const mb=p=>`<button class="merk" data-merk="${p.id}" aria-pressed="${merk.has(p.id)}" aria-label="${e(p.name)} merken">${herz}<span>${merk.has(p.id)?"Gemerkt":"Merken"}</span></button>`;
-const kopf=p=>`<h3>${ai(p.art,p.sym)}<span>${e(p.name)}</span></h3>`,breit=()=>matchMedia("(min-width:900px)").matches;
+const kopf=p=>`<h3>${ai(p.art)}<span>${e(p.name)}</span></h3>`,breit=()=>matchMedia("(min-width:900px)").matches;
 const punkt=s=>s?e(s)+".":"";
 const mehr=p=>`${p.beliebt?`<p class="t">Bei Thais beliebt: ${e(p.beliebt)}</p>`:""}${woche(p)}<p class="k">${punkt(p.praktisch)} ${dist(p)}.</p>`;
 const akt=p=>`<div class="a"><a class="btn main" href="${e(maps(p))}" target="_blank" rel="noopener">Google Maps</a>${mb(p)}${p.thai?`<button data-gross="${p.id}">Dem Fahrer zeigen</button>`:""}</div>`;
@@ -2417,8 +2416,8 @@ function malen(){
  for(const g of grpn){const p=g.L[0],n=g.L.length,s=n===1&&p.id===sel,x=g.x,y=g.y;
   if(n>1){const r=n>9?18:15.5;h+=`<g class="pin grp"><title>${n} Orte</title><circle cx="${x}" cy="${y}" r="${r+2}"/>${ring(g,r)}<text x="${x}" y="${y+5}">${n}</text>${g.L.some(p=>p.fav)?`<path class="stern" style="stroke:#fff;stroke-width:3;fill:var(--sun)" transform="translate(${x+r*.35} ${y-r*1.45}) scale(.68)" d="${STERN}"/>`:""}</g>`;continue}
   const z=merk.has(p.id)?["herz",HERZ]:p.fav?["stern",STERN]:null;
-  h+=s?`<g class="pin wahlpin" data-id="${p.id}"><title>${e(p.name)}</title><path d="M${x} ${y}c-5-9-21-17-21-33a21 21 0 0 1 42 0c0 16-16 24-21 33z" style="fill:var(--${p.art})" stroke="#fff" stroke-width="2.500"/><circle cx="${x}" cy="${y-33}" r="17" style="fill:var(--${p.art});filter:none;stroke-width:0"/>${p.foto?`<clipPath id="rund"><circle cx="${x}" cy="${y-33}" r="17"/></clipPath><image href="fotos/k-${p.foto.datei}" x="${x-17}" y="${y-50}" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#rund)"/>`:`<path class="z" transform="translate(${x-12} ${y-45})" d="${SYM[p.sym||p.art]}"/>`}</g>`
-  :`<g class="pin" data-id="${p.id}"><title>${e(p.name)}</title><circle cx="${x}" cy="${y}" r="${R}" style="fill:var(--${p.art})"/><path class="z" transform="translate(${x-R*.65} ${y-R*.65}) scale(${R*1.3/24})" d="${SYM[p.sym||p.art]}"/>${z?`<path class="${z[0]}" transform="translate(${x+R*.15} ${y-R*1.35}) scale(.58)" d="${z[1]}"/>`:""}</g>`}
+  h+=s?`<g class="pin wahlpin" data-id="${p.id}"><title>${e(p.name)}</title><path d="M${x} ${y}c-5-9-21-17-21-33a21 21 0 0 1 42 0c0 16-16 24-21 33z" style="fill:var(--${p.art})" stroke="#fff" stroke-width="2.500"/><circle cx="${x}" cy="${y-33}" r="17" style="fill:var(--${p.art});filter:none;stroke-width:0"/>${p.foto?`<clipPath id="rund"><circle cx="${x}" cy="${y-33}" r="17"/></clipPath><image href="fotos/k-${p.foto.datei}" x="${x-17}" y="${y-50}" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#rund)"/>`:`<path class="z" transform="translate(${x-12} ${y-45})" d="${SYM[p.art]}"/>`}</g>`
+  :`<g class="pin" data-id="${p.id}"><title>${e(p.name)}</title><circle cx="${x}" cy="${y}" r="${R}" style="fill:var(--${p.art})"/><path class="z" transform="translate(${x-R*.65} ${y-R*.65}) scale(${R*1.3/24})" d="${SYM[p.art]}"/>${z?`<path class="${z[0]}" transform="translate(${x+R*.15} ${y-R*1.35}) scale(.58)" d="${z[1]}"/>`:""}</g>`}
  const orte=arten=>{for(const[n,la,lo,a]of LAB)if(arten.includes(a)&&(a!==3||v.s>.35)){const[x,y]=T(la,lo),b=n.length*(a===1?8.4:7)+6;if(x>-80&&x<W+80&&y>-20&&y<H+20&&frei(x-b/2,y,b))l+=`<text class="ort ${a===1?"g":a>1?"w":""}" x="${x}" y="${y}">${n}</text>`}};
  /* Von weitem zählen die Ortsnamen, aus der Nähe die Lokale und Strände */
  if(v.s<.3)orte([1,2]);
@@ -2438,7 +2437,7 @@ const zeig=()=>{const s=$("q").value.trim().toLowerCase();return P.filter(p=>pas
 const orteN=n=>n===1?"1 Ort":n+" Orte";
 const zeile=p=>`<button class="zeile" data-ort="${p.id}"><div>${kopf(p)}<span>${stern(p)}${offen(p)?` &nbsp;${status(p)}`:""}</span><span class="k">${e(p.text)}</span></div>${klein(p)}</button>`;
 const taste=(d,w,n,an)=>`<button data-${d}="${w}" aria-pressed="${!!an}">${n}</button>`;
-function liste(){const L=zeig(),k=nur.size+(sort!=="nah")+(["cafe","aktiv","markt"].includes(art)?1:0);
+function liste(){const L=zeig(),k=nur.size+(sort!=="nah")+(["cafe","aktiv","markt","massage"].includes(art)?1:0);
  $("zahl").textContent=orteN(L.length)+(art?" · "+ART[art]:"");if(sel)$("zahl").textContent=ART[by[sel].art];$("fn").textContent=k?`Filter (${k})`:"Filter";$("fzu").textContent=orteN(L.length)+" anzeigen";
  if(!sel){const G=art==="essen"&&!grp&&!$("q").value?Object.keys(GRP):null;inh.innerHTML=!L.length?`<p style="padding:14px 0">Kein Ort passt zu dieser Auswahl.</p><button data-weg>Filter zurücksetzen</button>`:G?G.map(g=>{const l=L.filter(p=>p.gruppe===g);return l.length?`<h2>${GRP[g]}</h2>${l.map(zeile).join("")}`:""}).join(""):L.map(zeile).join("")}
  $("chips").innerHTML=art==="essen"?taste("art","essen",ai("essen")+"Essen ×",1)+Object.entries({frueh:"Frühstück",thai:"Thai-Küche",fisch:"Fisch",abend:"Abend"}).map(([g,n])=>taste("grp",g,n,g===grp)).join(""):["strand","essen","blick"].map(a=>taste("art",a,ai(a)+ART[a],a===art)).join("")+taste("nur","fav",ai("sun").replace('">',';color:#2b2000">')+"Favoriten",nur.has("fav"));

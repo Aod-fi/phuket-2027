@@ -61,7 +61,7 @@ View Cafe||cafe|7.8701|98.3299|4.5|614|9-19:30/9-19:30/9-19:30/9-19:30/9-20/9-20
 Koh Bon||aktiv|7.7564|98.3321|4.5|91||Kleine Insel direkt vor Rawai, etwa 10 Minuten mit dem Longtail.|Halber Tag etwa 1.200 bis 1.800 Baht pro Boot, verhandelbar
 Racha Yai|เกาะราชาใหญ่|aktiv|7.6038|98.3664|4.6|521||Sehr klares Wasser, gut zum Schnorcheln und Tauchen. Boote fahren ab Chalong.|30 bis 45 Minuten, Tagestour etwa 1.100 Baht||||Racha Yai ab Chalong
 Gibbon-Projekt|โครงการคืนชะนีสู่ป่า|aktiv|8.0400|98.3920|4.5|595|12:30-13:30,14-15/10:30-11:30,12:30-13:30,14-15/10:30-11:30,12:30-13:30,14-15/10:30-11:30,12:30-13:30,14-15/12:30-13:30,14-15/10:30-11:30,12:30-13:30,14-15/10:30-11:30,12:30-13:30,14-15|Auswilderung von Gibbons im Regenwald, gleich am Wasserfall Bang Pae.|Nationalpark 200 Baht. Besuch nur in kurzen Zeitfenstern||||Bang Pae und Gibbons
-Ni Massage||aktiv|7.7692|98.3151|4.7|413|9-23|Massagesalon zwischen Nai Harn und Kap Promthep. Beliebt sind Thai-, Öl- und Fußmassagen.|Termin auch online buchbar||Ni Massage Rawai Phuket|sym:massage
+Ni Massage||massage|7.7692|98.3151|4.7|413|9-23|Massagesalon zwischen Nai Harn und Kap Promthep. Beliebt sind Thai-, Öl- und Fußmassagen.|Termin auch online buchbar||Ni Massage Rawai Phuket
 Phuket Mining Museum|พิพิธภัณฑ์เหมืองแร่ภูเก็ต|aktiv|7.9333|98.3495|4.4|708|9-16/9-16/9-16/9-16/9-16/9-16/10-16|Geschichte des Zinnabbaus in Kathu, eine gute Idee für einen Regentag.||
 Kap Promthep||blick|7.7618|98.3053|4.7|19383||Der bekannteste Sonnenuntergang der Insel. Voll, aber schön.|Frei, 60 bis 90 Minuten vorher da sein|Hier sind abends viele Thais
 Windmühle Rawai||blick|7.7697|98.3064|4.7|6652||||
@@ -86,13 +86,13 @@ const GR={frueh:"Crispy Pork Ji Hong,Bang Jiam Dim Sum,Roti Thaew Nam,Roti Chaof
 const FOTO=fs.existsSync(B+"/fotos.json")?JSON.parse(fs.readFileSync(B+"/fotos.json","utf8")):{orte:{},kacheln:{}};
 const orte=R.map(z=>{let [name,thai,art,lat,lng,g,c,zeit,text,prak,bel,...x]=z;x=x.filter(Boolean);
  const fav=x.includes("fav")||bel==="fav";if(bel==="fav")bel="";const wl=x.find(q=>["Nudeln","Roti"].includes(q));
- const sym=x.find(q=>q.startsWith("sym:"));const rest=x.filter(q=>q!=="fav"&&q!==wl&&q!==sym);const a=alt[rest.find(q=>alt[q])||name]||alt[{ "Laem Sai Seafood":"Laem Sai Seafood"}[name]];const such=rest.find(q=>!alt[q]);
+ const rest=x.filter(q=>q!=="fav"&&q!==wl);const a=alt[rest.find(q=>alt[q])||name]||alt[{ "Laem Sai Seafood":"Laem Sai Seafood"}[name]];const such=rest.find(q=>!alt[q]);
  const p={id:slug(name),name,thai:thai||a?.[1]||"",art,lat:+lat,lng:+lng,google:+g,anzahl:+c};
  if(such)p.suche=such;if(zeit)p.zeiten=zeit.includes("/")?zeit.split("/"):Array(7).fill(zeit);
  p.text=text||a?.[6];p.praktisch=prak||(text||zeit?"":a?.[7])||"";if(!text&&!prak&&a&&!zeit)p.praktisch=a[7];
  if(art==="essen"){p.gruppe=Object.keys(GR).find(k=>GR[k].split(",").includes(name));if(!p.gruppe)throw"ohne Gruppe: "+name}
  if(FOTO.orte[p.id])p.foto=FOTO.orte[p.id];
- if(sym)p.sym=sym.slice(4);if(bel)p.beliebt=bel;if(fav)p.fav=true;
+ if(bel)p.beliebt=bel;if(fav)p.fav=true;
  p.quellen=[...(a?.[8]||[]),...(wl?[WL(wl)]:[]),...(name==="Kata Beach"?gm:[]),...(name==="Brauhaus"?[["phuket-insider.com","https://phuket-insider.com/en/places/brauhaus"]]:[]),...(name==="Laem Sai Seafood"?[WL("Meerblick")]:[])].map(q=>q[0]==="Wongnai"?["Wongnai",q[1]]:q);
  if(!p.text||!(p.google>=4.4)||!(p.anzahl>50)||p.zeiten&&p.zeiten.length!==7)throw JSON.stringify(p);return p});
 const D={version:"3.2",stand:"22. und 23.12.2026",titelfoto:FOTO.titel,kacheln:FOTO.kacheln,weitereFotos:FOTO.weitere,
