@@ -1,21 +1,32 @@
+// Aufruf: node bau/test.js <Ordner der Webseite>. Bilder landen im aktuellen Ordner.
 const {chromium}=require("playwright"),fs=require("fs"),http=require("http"),D=process.argv[2]||__dirname;
-const ty={js:"text/javascript",html:"text/html;charset=utf-8",png:"image/png",webmanifest:"application/manifest+json"};
+const ty={js:"text/javascript",html:"text/html;charset=utf-8",png:"image/png",jpg:"image/jpeg",webmanifest:"application/manifest+json"};
 (async()=>{const srv=http.createServer((q,r)=>{let u=q.url.split("?")[0];if(u==="/")u="/index.html";try{const b=fs.readFileSync(D+u);r.setHeader("content-type",ty[u.split(".").pop()]||"text/plain");r.end(b)}catch{r.writeHead(404).end()}}).listen(8099);
 const b=await chromium.launch();
-await Promise.all([["m",390,844,"light"],["d",1280,800,"light"],["md",390,844,"dark"]].map(async([n,w,h,cs])=>{
- const c=await b.newContext({viewport:{width:w,height:h},colorScheme:cs,hasTouch:w<500,geolocation:{latitude:7.80,longitude:98.32},permissions:["geolocation"]});const p=await c.newPage();const err=[],o=[];p.on("pageerror",e=>err.push(e.message));p.on("console",m=>m.type()=="error"&&err.push(m.text()));
+await Promise.all([["m",390,844,"light"],["d",1280,800,"light"],["md",390,844,"dark"],["s",360,640,"light"]].map(async([n,w,h,cs])=>{
+ const mob=w<500,c=await b.newContext({viewport:{width:w,height:h},colorScheme:cs,hasTouch:mob,geolocation:{latitude:7.80,longitude:98.32},permissions:["geolocation"]}),p=await c.newPage(),err=[],o=[];
+ p.on("pageerror",e=>err.push(e.message));p.on("console",m=>m.type()==="error"&&err.push(m.text()));p.on("response",r=>r.status()>399&&r.url().includes("localhost")&&err.push(r.status()+" "+r.url()));
  await p.route(/open-meteo/,r=>r.fulfill({headers:{"access-control-allow-origin":"*"},json:{daily:{time:["2027-01-09"],temperature_2m_max:[31.6],precipitation_probability_max:[20]}}}));
  await p.clock.setFixedTime(new Date("2027-01-10T18:00:00+07:00"));
- const of=async t=>{const x=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);if(x[0]>x[1])o.push("OVERFLOW "+t+x)};
- await p.goto("file://"+D+"/index.html");await p.waitForTimeout(500);await p.screenshot({path:n+"1.png",fullPage:true});await of("start");
- await p.click('[data-kat="essen"]');await p.waitForTimeout(300);o.push(await p.textContent("#zahl"));await p.screenshot({path:n+"2.png"});await of("orte");
- await p.selectOption("#sort","gut");o.push(await p.textContent("#list h3"));await p.click("#list summary");await p.waitForTimeout(100);await p.screenshot({path:n+"3.png"});
- await p.click('[data-f="auf"]');o.push("offen "+await p.textContent("#zahl"));
- await p.click('[data-f="fav"]');if(w<500)await p.click("#modus");await p.click("#zsued");const bx=await p.locator('#svg .pin[data-id="nai-harn"] circle').boundingBox();await p.mouse.click(bx.x+bx.width/2,bx.y+bx.height/2);await p.waitForTimeout(100);o.push("card "+await p.textContent("#card h3"));await p.screenshot({path:n+"4.png"});
- await p.click("#card .merk");await p.click('#tabs a[href="#merken"]');await p.waitForTimeout(400);await p.screenshot({path:n+"5.png"});await of("merken");
- await p.click('#tabs a[href="#wissen"]');await p.waitForTimeout(400);await p.screenshot({path:n+"6.png",fullPage:true});await of("wissen");await p.click("[data-satz='1']");await p.click("#gz");await p.goBack();o.push("zurück "+await p.evaluate(()=>location.hash));
- await p.click('#tabs a[href="#start"]');await p.waitForTimeout(300);await p.click("#tipps button");await p.waitForTimeout(200);o.push("tipp "+await p.textContent("#card h3"));
- await p.goto("http://localhost:8099/?m=red-chair,kata-beach,xx");await p.waitForTimeout(400);o.push(await p.textContent("#gtext"));await p.click("#gnehmen");o.push(await p.textContent("#n"));o.push("Wetter "+(await p.textContent("#wetter")).length);
- if(fs.existsSync(D+"/sw.js")){await p.waitForTimeout(1500);await c.setOffline(true);await p.reload().catch(e=>o.push("offline "+e.message));o.push("offline ok "+await p.locator("#kat button").count());}
- console.log(n,o.join(" | "),"\n Fehler",err.filter(x=>!/ERR_|404/.test(x)));await c.close()}));
+ const ist=(t,x)=>o.push(x?t+" ok":"FEHLT "+t),foto=(i,f)=>p.screenshot({path:n+i+".png",fullPage:!!f}),zahl=()=>p.textContent("#zahl"),w8=t=>p.waitForTimeout(t||350);
+ const breit=async t=>{const x=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);if(x[0]>x[1])o.push("ÜBERLAUF "+t+x)};
+ await p.goto("http://localhost:8099/");await w8(900);await breit("start");if(!mob||n==="m"||n==="md"){await p.evaluate(()=>document.querySelectorAll("img").forEach(i=>i.loading="eager"));await w8(700);await foto(1,1)}
+ await p.click('[data-kat="essen"]');await w8(700);ist("vier Gruppen",await p.locator("#inhalt h2").count()===4);ist("36 Essen",(await zahl()).startsWith("36 Orte"));ist("fünf Knöpfe",await p.locator("#chips button").count()===5);await foto(2);await breit("orte");
+ const summe=[];for(const g of["frueh","thai","fisch","abend"]){await p.click(`#chips [data-grp="${g}"]`);summe.push(parseInt(await zahl()))}ist("Gruppen "+summe,summe.reduce((a,b)=>a+b)===36);
+ await p.click('#chips [data-art="essen"]');ist("vier Filter, 73 Orte",await p.locator("#chips button").count()===4&&(await zahl())==="73 Orte");
+ const k=await p.locator(".pin.grp").count();ist("Gruppenpunkte "+k,k>2);
+ if(mob){const g=await p.locator("#griff").boundingBox(),x=g.x+80,y=g.y+20,H=()=>p.evaluate(()=>document.querySelector("#blatt").offsetHeight),h0=await H();await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x,y-200,{steps:5});await p.mouse.up();await w8();const h1=await H();ist("hochziehen",h1>h0+100);await foto(3);const g2=await p.locator("#griff").boundingBox();await p.mouse.move(x,g2.y+20);await p.mouse.down();await p.mouse.move(x,g2.y+520,{steps:5});await p.mouse.up();await w8();ist("runterziehen",await H()<h0);await p.click("#zall");await foto(4);await p.click("#griff");await w8();ist("antippen",await H()>h0-5)}
+ await p.click("#zall");const wo=()=>p.evaluate(()=>{const r=e=>{const b=e.getBoundingClientRect();return[b.x+b.width/2,b.y+b.height/2]},unten=innerWidth<900?document.querySelector("#blatt").getBoundingClientRect().top:innerHeight;return[...document.querySelectorAll(".pin.grp circle")].map(r).find(q=>q[1]>140&&q[1]<unten-20&&q[0]>(innerWidth<900?20:480))});
+ const q=await wo();if(q){const vor=await p.evaluate(()=>document.querySelector("#svg .g").getAttribute("transform"));await p.mouse.click(...q);await w8();ist("Gruppe öffnet sich",vor!==await p.evaluate(()=>document.querySelector("#svg .g").getAttribute("transform")));await foto(5)}else o.push("FEHLT Gruppe sichtbar");
+ await p.click("#fauf");await foto(6);await p.click('#wnur [data-nur="auf"]');const t1=await p.textContent("#fzu");ist("offen "+t1,parseInt(t1)<73);await p.click('#wsort [data-sort="gut"]');await p.click("#fzu");ist("Filter (2)",(await p.textContent("#fn"))==="Filter (2)");
+ await p.fill("#q","seafood");await w8();ist("Suche "+await zahl(),parseInt(await zahl())>0);await p.fill("#q","xyz");ist("nichts gefunden",await p.locator("[data-weg]").count()===1);await p.click("[data-weg]");ist("zurückgesetzt",(await zahl())==="73 Orte");
+ await p.click('#inhalt [data-ort="nai-harn"]');await w8();ist("Detail",(await p.textContent("#inhalt h2")).startsWith("Nai Harn"));const pin=await p.locator('.pin[data-id="nai-harn"] circle').boundingBox(),bl=await p.locator("#blatt").boundingBox();ist("Pin sichtbar",pin&&(mob?pin.y+pin.height<bl.y&&pin.y>110:pin.x>bl.x+bl.width));await foto(7);
+ await p.click("#inhalt .merk");await p.goBack();await w8();ist("Zurück zur Liste",await p.locator("#inhalt .zeile").count()>70);
+ await p.click('#tabs a[href="#merken"]');await w8(600);ist("Merkliste",await p.locator("#mliste .fk").count()===1);await foto(8);await breit("merken");await p.click("#mkarte");await w8(600);ist("Merkkarte",parseInt(await zahl())===1);
+ await p.click('#tabs a[href="#wissen"]');await w8(600);await breit("wissen");await foto(9,1);await p.click("[data-satz='1']");await p.click("#gz");
+ await p.click('#tabs a[href="#start"]');await w8(600);await p.click("#favs [data-ort='kata-beach']");await w8(600);ist("Favorit öffnet",(await p.textContent("#inhalt h2")).startsWith("Kata"));await p.goBack();await w8();ist("zurück zum Start",await p.isVisible("#start"));
+ await p.goto("http://localhost:8099/?m=red-chair,kata-beach,xx");await w8(500);ist("geteilt",(await p.textContent("#gtext")).includes("Red Chair"));await p.click("#gnehmen");ist("übernommen",(await p.textContent("#n"))==="3");ist("Wetter",(await p.textContent("#wetter")).includes("32 Grad"));
+ await p.goto("http://localhost:8099/#orte/red-chair");await w8(600);ist("Direktlink",await p.locator(".det").count()===1);
+ await w8(1200);await c.setOffline(true);await p.goto("http://localhost:8099/").catch(()=>0);await w8(500);ist("offline",await p.locator("#kat button").count()===6);
+ console.log(n,o.filter(x=>!/ ok$/.test(x)).join(" | ")||"alles ok",o.length,"Prüfungen",[...new Set(err.filter(x=>!/ERR_|Failed to load/.test(x)))]);if(n==="m")console.log(o.join(", "));await c.close()}));
 await b.close();srv.close()})()
