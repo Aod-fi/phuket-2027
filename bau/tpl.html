@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Phuket zusammen</title>
 <meta name="description" content="Strände, Lokale und Ausflüge auf Phuket im Januar, mit Karte und Merkliste.">
-<meta name="claude:search" content="Reiseführer für Freunde für Phuket im Januar 2027 mit Aods Favoriten, 73 gut bewerteten Orten, Inselkarte, Öffnungszeiten, Merkliste zum Teilen per WhatsApp und Hinweisen zu Einreise, Fahrten und Wetter. Auch: Phuket-Guide, Restaurants Rawai, Kata, Nai Harn.">
+<meta name="claude:search" content="Reiseführer für Freunde für Phuket im Januar 2027 mit Aods Favoriten, 73 gut bewerteten Orten, Inselkarte mit Satellitenbild, Öffnungszeiten, Merkliste zum Teilen per WhatsApp und Hinweisen zu Einreise, Fahrten und Wetter. Auch: Phuket-Guide, Restaurants Rawai, Kata, Nai Harn.">
 <meta name="theme-color" content="#0b6670">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
 <style>
@@ -20,7 +20,7 @@ button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-conten
 .main{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .k{font-size:15.5px;color:var(--soft)}.t{font-size:15.5px;font-weight:600;color:var(--acc)}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.a{display:flex;flex-wrap:wrap;gap:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.a{display:flex;flex-wrap:wrap;gap:8px}.ai{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;flex:none}.ai svg.i{width:15px;height:15px}.kat .ai{width:44px;height:44px;margin-bottom:auto}.kat .ai svg.i{width:26px;height:26px}
 .st{font-weight:600;white-space:nowrap}.st i{color:light-dark(#a86400,#ffc93d);font-style:normal}.st small{font-weight:400;font-size:15px;color:var(--soft)}
 .auf{color:var(--green);font-weight:600}.zug{color:var(--red);font-weight:600}
 #tabs{position:fixed;inset:auto 0 0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
@@ -38,19 +38,25 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .fk{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:3px}.fk>button:first-child{border:0;padding:0;display:block;text-align:left;font-weight:400;background:none;width:100%;border-radius:16px}.fk .bild{display:block;height:170px;width:100%;border-radius:16px;object-fit:cover;background:var(--sea);margin-bottom:10px}
 .fk .merk{position:absolute;right:10px;top:10px;border:0;width:44px;padding:0;border-radius:50%}.fk .merk span{display:none}
 .tipps{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px}
-.zeile{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 14px;text-align:left;font-weight:400;align-items:start;justify-content:initial}.zeile h3{display:flex;gap:8px;align-items:baseline}.zeile>div{display:grid;gap:2px}.zeile img{width:84px;height:84px;object-fit:cover;border-radius:12px}
+.zeile{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 14px;text-align:left;font-weight:400;align-items:start;justify-content:initial}.zeile h3{display:flex;gap:8px;align-items:start}.zeile>div{display:grid;gap:2px}.zeile img{width:84px;height:84px;object-fit:cover;border-radius:12px}
 .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 56px}
 .reihe{display:grid;grid-template-columns:96px 1fr;gap:0 16px;margin-top:14px}.reihe>*{padding-block:9px;border-top:1px solid var(--line);margin:0}.reihe dt{font-weight:600}
 .hinweis{border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-width:80ch}.hinweis p{margin-top:6px}
 /* Orte: am Handy Karte mit hochziehbarer Liste, am Computer nebeneinander */
 #orte{position:fixed;inset:0 0 var(--tab);overflow:hidden;--h:46%}
-.map{position:absolute;inset:0;background:var(--sea)}.map svg.karte{display:block;width:100%;height:100%;user-select:none;touch-action:none;cursor:grab}
-.karte text{font:600 14px Anuphan,sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#ffffffe6,#0f1719e0);stroke-width:4px;text-anchor:middle;pointer-events:none}.karte .ort{fill:var(--soft);font-weight:500;font-size:13px}
-.karte .pin{cursor:pointer}.pin circle{stroke:#fff;stroke-width:2.500}.pin.fav circle{stroke:var(--sun);stroke-width:4}.pin.grp circle{fill:light-dark(#142427,#ecf2f2);stroke:light-dark(#fff,#0f1719)}.pin.grp.fav circle{stroke:var(--sun)}.pin.grp text{fill:light-dark(#fff,#142427);stroke:none;font-size:15px}
+.map{position:absolute;inset:0;background:var(--sea);touch-action:none}.map>*{position:absolute}#grund,#svg{inset:0;width:100%;height:100%;display:block}#svg{user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab}#svg:active{cursor:grabbing}
+.karte text{font:600 14px Anuphan,sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#fffffff0,#0f1719e6);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.karte .ort{text-anchor:middle;fill:light-dark(#43565a,#b9c7c8);font-weight:600;font-size:13px}.karte .ort.g{font-size:15.5px;font-weight:700;fill:var(--ink)}.karte .ort.w{fill:light-dark(#1d6b7d,#7fc0cc);stroke:none;font-weight:500;font-style:italic;letter-spacing:.04em}
+.sat .karte :is(text,.ort.g){fill:#fff;stroke:#0b1f27cc}.sat .karte .ort.w{fill:#c9eef2}
+.karte .pin{cursor:pointer}.pin>circle{stroke:#fff;stroke-width:2.500;filter:drop-shadow(0 1px 2px #0006)}.pin .z{fill:none;stroke:#fff;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}.pin .stern{fill:var(--sun);stroke:#fff;stroke-width:1.500;paint-order:stroke}.pin .herz{fill:#d8323e;stroke:#fff;stroke-width:3;paint-order:stroke}
+.pin.grp>circle{fill:var(--bg);stroke:none}.pin.grp path{fill:none;stroke-width:4}.pin.grp text{fill:var(--ink)!important;stroke:none!important;font-size:15px;font-weight:700;text-anchor:middle}
+.wahlpin{filter:drop-shadow(0 3px 4px #0007)}.hier{animation:puls 2s infinite}@keyframes puls{from{r:9px;opacity:.5}to{r:30px;opacity:0}}
+#masstab{left:80px;bottom:calc(var(--h) + 12px);z-index:2;font-size:12.5px;line-height:1.3;pointer-events:none;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg)}#masstab i{display:block;height:5px;border:1.500px solid;border-top:0;margin-bottom:2px}#masstab b{font-weight:600}.sat #masstab{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+#satan{left:12px;bottom:calc(var(--h) + 12px);z-index:2;width:58px;height:58px;padding:0;border:2.500px solid #fff;border-radius:14px;box-shadow:0 2px 8px #0005;background:#cfe3bd center/cover;align-items:end;font-size:12.5px;line-height:1.1;color:#fff;text-shadow:0 0 3px #000,0 1px 3px #000;overflow:hidden}#satan span{padding-bottom:3px}[data-stufe="2"] :is(#satan,#masstab){visibility:hidden}
 .suche{position:absolute;z-index:3;left:12px;right:12px;top:12px;display:grid;gap:8px;pointer-events:none}.suche>*{pointer-events:auto}.suche .z{display:flex;gap:8px}.suche input{flex:1;border-radius:14px;min-height:48px;box-shadow:0 2px 10px #0003;border:0}.suche .z button{min-height:48px;border:0;box-shadow:0 2px 10px #0003;border-radius:14px}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding:0 12px 4px}.chips button{flex:none;padding:4px 14px;min-height:44px;font-size:16px;font-weight:500;border-radius:22px;border:1px solid var(--line)}[aria-pressed=true]:is(.chips button,.wahl button){background:var(--acc);color:var(--onacc);border-color:var(--acc)}
-.zoom{position:absolute;z-index:2;right:12px;bottom:calc(var(--h) + 12px);display:flex;gap:6px}[data-stufe="2"] .zoom{visibility:hidden}.zoom button{border:0;box-shadow:0 2px 8px #0003;min-width:44px;padding:0 12px}
-#blatt{position:absolute;z-index:4;inset:auto 0 0;height:var(--h);background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -4px 20px #0003;display:flex;flex-direction:column;transition:height .25s}#blatt.zieht{transition:none}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding:0 12px 4px}.chips button{flex:none;gap:7px;padding:4px 13px 4px 9px;box-shadow:0 1px 5px #0002;min-height:44px;font-size:16px;font-weight:500;border-radius:22px;border:1px solid var(--line)}[aria-pressed=true]:is(.chips button,.wahl button){background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.zoom{z-index:2;right:12px;bottom:calc(var(--h) + 12px);display:grid;gap:8px}[data-stufe="2"] .zoom{visibility:hidden}.zoom button{border:0;box-shadow:0 2px 8px #0004;width:46px;height:46px;padding:0;border-radius:14px}.zoom div{display:grid;border-radius:14px;box-shadow:0 2px 8px #0004;overflow:hidden}.zoom div button{box-shadow:none;border-radius:0}.zoom div button+button{border-top:1px solid var(--line)}
+#blatt{position:absolute;z-index:4;inset:auto 0 0;height:var(--h);background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -4px 20px #0003;display:flex;flex-direction:column;transition:height .25s}.zoom,#satan,#masstab{transition:bottom .25s}#orte:has(.zieht) :is(.zoom,#satan,#masstab),#blatt.zieht{transition:none}
 #griff{border:0;background:none;width:100%;min-height:52px;padding:14px 16px 6px;position:relative;justify-content:space-between;touch-action:none;border-radius:20px 20px 0 0;flex:none}#griff::before{content:"";position:absolute;left:50%;top:7px;width:40px;height:4px;border-radius:2px;background:var(--line);translate:-50% 0;filter:contrast(.6)}
 #inhalt{overflow:auto;flex:1;padding:0 16px 24px;overscroll-behavior:contain}#inhalt h2{font-size:20px;margin:22px 0 8px}#inhalt h2:first-child{margin-top:4px}
 .det{display:grid;gap:8px}.det .gross{width:100%;height:210px;object-fit:cover;border-radius:16px}.det figcaption{font-size:14px;color:var(--soft);margin-top:4px}.det h2{font-size:25px!important;margin:4px 0 0!important}.th{color:var(--soft)}.src{font-size:15px;color:var(--soft)}.src a{display:inline-block;padding:4px 0;margin-right:12px}
@@ -68,8 +74,9 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
  .hero{min-height:min(540px,62vh)}.kat{grid-template-columns:repeat(6,1fr)}.kat button{height:170px}
  .karten{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;margin-inline:0;padding-inline:0;gap:20px}#mliste{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
  #orte{inset:56px 0 0;display:grid;grid-template-columns:minmax(380px,460px) 1fr;grid-template-rows:auto minmax(0,1fr)}.suche{position:static;padding:14px 16px 6px;border-right:1px solid var(--line)}.suche input,.suche .z button{box-shadow:none;border:1px solid var(--line)}.chips{flex-wrap:wrap}
- .map{position:relative;grid-area:1/2/3/3}#blatt{position:static;height:auto!important;box-shadow:none;border-radius:0;border-right:1px solid var(--line)}#griff{pointer-events:none;min-height:40px;padding-top:6px}#griff::before,#griff svg{display:none}.zoom{bottom:16px}#filter{margin:auto;border-radius:20px}}
+ .map{position:relative;grid-area:1/2/3/3}.chips button{box-shadow:none}#satan,#masstab{bottom:16px}#masstab{left:84px}#blatt{position:static;height:auto!important;box-shadow:none;border-radius:0;border-right:1px solid var(--line)}#griff{pointer-events:none;min-height:40px;padding-top:6px}#griff::before,#griff svg{display:none}.zoom{bottom:16px}#filter{margin:auto;border-radius:20px}}
 @media(prefers-reduced-motion:reduce){#blatt{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(max-width:899px) and (max-height:700px){.zoom div{display:none}}@media(prefers-reduced-motion:reduce){.hier{animation:none;opacity:.25;r:20px}}
 </style></head><body>
 <nav id="tabs" aria-label="Bereiche">
 <a href="#start"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="10" r="4"/><path d="M12 2v1M4 10H3M21 10h-1M6 4l1 1M18 4l-1 1M2 18c3-2 5 2 8 0s5 2 8 0 3 0 4 0"/></svg>Start</a>
@@ -88,7 +95,9 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
 </section>
 <section id="orte" hidden aria-label="Karte und Orte">
  <div class="suche"><div class="z"><input type="search" id="q" placeholder="Ort oder Gericht suchen" aria-label="Ort oder Gericht suchen"><button id="fauf"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span id="fn">Filter</span></button></div><div class="chips" id="chips"></div></div>
- <div class="map"><svg class="karte" id="svg" role="img" aria-label="Karte von Phuket. Alle Orte stehen auch in der Liste."></svg><div class="zoom"><button id="ich" hidden>Wo bin ich?</button><button id="zall">Insel</button><button id="zout" aria-label="Weiter weg">−</button><button id="zin" aria-label="Näher heran">+</button></div></div>
+ <div class="map" id="map"><canvas id="grund" aria-hidden="true"></canvas><svg class="karte" id="svg" role="img" aria-label="Karte von Phuket. Alle Orte stehen auch in der Liste."></svg>
+ <button id="satan"><span></span></button><div id="masstab"><i></i><b></b><br><span></span></div>
+ <div class="zoom"><button id="ich" hidden aria-label="Wo bin ich?" title="Wo bin ich?"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.500"/><circle cx="12" cy="12" r="1.500" fill="currentColor"/><path d="M12 2v3.500M12 18.500V22M2 12h3.500M18.500 12H22"/></svg></button><button id="zall" aria-label="Ganze Insel zeigen" title="Ganze Insel"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><div><button id="zin" aria-label="Näher heran"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Weiter weg"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div></div></div>
  <div id="blatt"><button id="griff" aria-label="Liste größer oder kleiner ziehen"><span id="zahl" aria-live="polite"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><div id="inhalt"></div></div>
 </section>
 <section id="merken" hidden><div class="band"><div class="w"><h2>Merkliste</h2><p style="margin-top:8px;max-width:62ch">Merkt euch Orte mit dem Herz und schickt die Auswahl in die WhatsApp-Gruppe. Dort seht ihr schnell, was alle wollen. Gespeichert wird nur auf diesem Gerät.</p><div class="a" id="teilen" style="margin-top:16px"><a class="btn main" id="wa" target="_blank" rel="noopener">An WhatsApp senden</a><button id="kopie">Text kopieren</button><button id="mkarte">Auf der Karte</button></div><div class="karten" id="mliste"></div></div></div></section>
@@ -105,7 +114,7 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
  <div><h3>Baden</h3><p>Bei roter Flagge nicht ins Wasser. Nach Kontakt mit Quallen raus und zur Strandwache, sie hat Essig.</p></div>
  <div><h3>Notfall</h3><p>Rettungsdienst <a href="tel:1669">1669</a>, Touristenpolizei <a href="tel:1155">1155</a>.</p></div></div></div></div>
  <div class="band"><div class="w"><h2>Zum Zeigen im Lokal</h2><p class="k" style="margin-top:6px">Antippen, dann erscheint der Satz groß.</p><div class="satz" id="satz"></div></div></div>
- <footer><div class="w band"><details style="margin-bottom:14px"><summary>Fotos und Lizenzen</summary><ul id="credits" style="padding-left:20px"></ul></details><p style="max-width:78ch">Aufgenommen sind nur Orte mit mindestens 4,4 Sternen und mehr als 50 Bewertungen bei Google. Bewertungen, Preise und Zeiten sind vom <span id="stand"></span>, an Feiertagen können sie abweichen. „Bei Thais beliebt“ stützt sich auf das thailändische Portal Wongnai, wo auch gute Lokale oft nur um 4,0 liegen, und auf Berichte über einheimisches Publikum. Karte: © OpenStreetMap-Mitwirkende, Overture Maps.</p><p id="ver" style="margin-top:10px"></p></div></footer>
+ <footer><div class="w band"><details style="margin-bottom:14px"><summary>Fotos und Lizenzen</summary><ul id="credits" style="padding-left:20px"></ul></details><p style="max-width:78ch">Aufgenommen sind nur Orte mit mindestens 4,4 Sternen und mehr als 50 Bewertungen bei Google. Bewertungen, Preise und Zeiten sind vom <span id="stand"></span>, an Feiertagen können sie abweichen. „Bei Thais beliebt“ stützt sich auf das thailändische Portal Wongnai, wo auch gute Lokale oft nur um 4,0 liegen, und auf Berichte über einheimisches Publikum. Karte: © OpenStreetMap-Mitwirkende, Overture Maps. Satellitenbild: enthält veränderte Copernicus-Sentinel-Daten 2023 bis 2026. Höhen: Terrain Tiles von Mapzen, unter anderem aus SRTM-Daten.</p><p id="ver" style="margin-top:10px"></p></div></footer>
 </section></main>
 <dialog id="gross"><b lang="th" id="gt"></b><p id="gd"></p><button id="gz">Schließen</button></dialog><dialog id="filter" aria-label="Filter"><h2>Filter</h2><h3>Art</h3><div class="wahl" id="wart"></div><h3>Nur anzeigen</h3><div class="wahl" id="wnur"></div><h3>Sortieren</h3><div class="wahl" id="wsort"></div><div class="a" style="margin-top:22px"><button class="main" id="fzu" style="flex:1"></button><button id="fweg">Zurücksetzen</button></div></dialog><div id="toast" role="status" hidden></div>
 <!-- Alle Inhalte hier pflegen. Keine Unterkünfte, Buchungen, Reisedaten oder Telefonnummern von Personen eintragen. -->
@@ -118,6 +127,8 @@ const $=i=>document.getElementById(i),P=D.orte,by=Object.fromEntries(P.map(p=>[p
 // Als eigene Webseite gibt es zusätzlich Offline-Betrieb, Standort, Vorhersage und Teilen per Link.
 const WEB=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
 const ART={strand:"Strände",essen:"Essen",cafe:"Cafés",aktiv:"Ausflüge",blick:"Aussicht",markt:"Märkte"},RAWAI=[7.7745,98.3265],GRP={frueh:"Frühstück und Nudeln",thai:"Thai-Küche",fisch:"Fisch und Meeresfrüchte",abend:"Für den Abend"},NUR={fav:"Aods Favoriten",auf:"Jetzt offen",thai:"Bei Thais beliebt",merk:"Gemerkt"},SORT={nah:"Nah an Rawai",gut:"Beste Bewertung",viel:"Meiste Bewertungen"};
+const SYM={strand:"M12 4v16M4 12a8 8 0 0 1 16 0zM8 20h8",essen:"M8 4v16M5 4v4a3 3 0 0 0 6 0V4M17 20V4c-3 1-4 4-4 9h4",cafe:"M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M9 3v3M12.500 3v3",aktiv:"M3 15h18l-3 5H6zM12 15V4l6 8h-6",blick:"M2.500 19l6.500-11 4.500 7 2-3 6 7zM17.500 6v.1",markt:"M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"},STERN="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z",HERZ="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11z";
+const ai=a=>`<span class="ai" style="background:var(--${a})"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${SYM[a]||STERN}"/></svg></span>`;
 const e=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const load=()=>{try{return JSON.parse(localStorage.getItem("phuket-merk"))||[]}catch{return[]}};
 let merk=new Set(load().filter(i=>by[i])),art="",grp="",nur=new Set(),sort="nah",sel=null,ich=null,v={x:0,y:0,s:1};
@@ -138,7 +149,7 @@ const dist=p=>km(p)<1?"In Rawai":(km(p)<10?km(p).toFixed(1).replace(".",","):Mat
 const such=p=>p.suche||p.thai+" ภูเก็ต",maps=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(such(p));
 const herz='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11z"/></svg>';
 const mb=p=>`<button class="merk" data-merk="${p.id}" aria-pressed="${merk.has(p.id)}" aria-label="${e(p.name)} merken">${herz}<span>${merk.has(p.id)?"Gemerkt":"Merken"}</span></button>`;
-const kopf=p=>`<h3><i class="dot" style="background:var(--${p.art})"></i>${e(p.name)}</h3>`,breit=()=>matchMedia("(min-width:900px)").matches;
+const kopf=p=>`<h3>${ai(p.art)}<span>${e(p.name)}</span></h3>`,breit=()=>matchMedia("(min-width:900px)").matches;
 const punkt=s=>s?e(s)+".":"";
 const mehr=p=>`${p.beliebt?`<p class="t">Bei Thais beliebt: ${e(p.beliebt)}</p>`:""}${woche(p)}<p class="k">${punkt(p.praktisch)} ${dist(p)}.</p>`;
 const akt=p=>`<div class="a"><a class="btn main" href="${e(maps(p))}" target="_blank" rel="noopener">Google Maps</a>${mb(p)}${p.thai?`<button data-gross="${p.id}">Dem Fahrer zeigen</button>`:""}</div>`;
@@ -147,34 +158,99 @@ const klein=p=>p.foto?`<img src="fotos/k-${p.foto.datei}" alt="" loading="lazy" 
 const nachweis=f=>`Foto: <a href="${e(f.quelle)}" target="_blank" rel="noopener">${e(f.urheber)}</a>, ${f.lizenzUrl?`<a href="${e(f.lizenzUrl)}" target="_blank" rel="noopener">${e(f.lizenz)}</a>`:e(f.lizenz)}`;
 const src=p=>!p.quellen.length?"":`<p class="src">Quellen: ${p.quellen.map(q=>`<a href="${e(q[1])}" target="_blank" rel="noopener">${e(q[0])}</a>`).join("")}</p>`;
 let tt;const toast=t=>{$("toast").textContent=t;$("toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("toast").hidden=true,2600)};
-/* Karte */
-const X=lo=>(lo-98.2)*1e4,Y=la=>(8.25-la)*1e4,pa=(a,z)=>a.map(r=>"M"+r.map(p=>p.join(" ")).join("L")+z).join("");
-const LAB=[["Rawai",7.785,98.325],["Chalong",7.838,98.343],["Phuket Town",7.878,98.398],["Patong",7.901,98.303],["Kata",7.824,98.304],["Kamala",7.952,98.29],["Thalang",8.02,98.333],["Flughafen",8.108,98.312],["Pa Khlok",8.012,98.4]];
-const grund=svg=>{const ns='vector-effect="non-scaling-stroke"';svg.innerHTML=`<g class="g"><path d="${pa(G.land,"Z")}" fill="var(--land)" stroke="var(--shore)" stroke-width="6" ${ns} paint-order="stroke"/><path d="${pa(G.wood,"Z")}" fill="var(--wood)"/><g fill="none" stroke="var(--road)" stroke-linejoin="round"><path d="${pa(G.tertiary,"")}" ${ns}/><path d="${pa(G.secondary,"")}" stroke-width="1.8" ${ns}/><path d="${pa(G.primary,"")}" stroke-width="2.6" ${ns}/></g></g><g class="lab"></g><g class="pins"></g>`};
-const svg=$("svg"),blatt=$("blatt"),inh=$("inhalt");grund(svg);
-const favs=D.favoriten.map(i=>by[i]);
-/* Teil der Karte, den Suche und Liste nicht verdecken */
-const platz=()=>{const H=svg.clientHeight;if(breit())return{o:0,h:H};const o=124,b=Math.min(blatt.offsetHeight,H*.55)+(H>600?60:0);return{o,h:H-o-b}};
-const mitte=(la,lo)=>{const q=platz();v.x=X(lo);v.y=Y(la)+(svg.clientHeight/2-(q.o+q.h/2))/v.s};
-const fit=a=>{const W=svg.clientWidth;if(!W)return;v.s=Math.min(3,W*.94/(X(a[3])-X(a[2])),platz().h*.94/(Y(a[0])-Y(a[1])));mitte((a[0]+a[1])/2,(a[2]+a[3])/2);draw()};
-const insel=()=>fit([7.745,8.13,98.25,98.46]);
-const alle=(L,min=.02)=>{if(!L.length||L.length>30)return insel();const a=L.map(p=>p.lat),o=L.map(p=>p.lng),la=[Math.min(...a),Math.max(...a)],lo=[Math.min(...o),Math.max(...o)],r=Math.max(min-(la[1]-la[0]),(la[1]-la[0])*.3)/2,s=Math.max(min-(lo[1]-lo[0]),(lo[1]-lo[0])*.3)/2;fit([la[0]-r,la[1]+r,lo[0]-s,lo[1]+s])};
-let grpn=[];
-function draw(){
- const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const T=(la,lo)=>[(X(lo)-v.x)*v.s+W/2,(Y(la)-v.y)*v.s+H/2];
- svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.querySelector(".g").setAttribute("transform",`translate(${W/2-v.x*v.s} ${H/2-v.y*v.s}) scale(${v.s})`);
- /* Eng liegende Orte zusammenfassen */
- grpn=[];for(const p of zeig()){const[x,y]=T(p.lat,p.lng),g=p.id!==sel&&v.s<2.4&&grpn.find(g=>g.L[0].id!==sel&&Math.hypot(g.x-x,g.y-y)<34);if(g){g.L.push(p);const n=g.L.length;g.x+=(x-g.x)/n;g.y+=(y-g.y)/n}else grpn.push({x,y,L:[p]})}
- const box=[],frei=(x,y,n)=>{const w=n.length*4+4,b=[x-w,y-14,x+w,y+4];if(b[0]<0||b[2]>W||box.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]))return 0;box.push(b);return 1};
- for(const g of grpn)box.push([g.x-14,g.y-14,g.x+14,g.y+14]);
- let h="",t="";grpn.sort((a,b)=>(a.L[0].id===sel)-(b.L[0].id===sel));
- for(const g of grpn){const p=g.L[0],n=g.L.length,s=n===1&&p.id===sel,f=g.L.some(p=>p.fav);
-  h+=n>1?`<g class="pin grp${f?" fav":""}"><title>${n} Orte</title><circle cx="${g.x}" cy="${g.y}" r="${n>9?18:16}"/><text x="${g.x}" y="${g.y+5}">${n}</text></g>`:`<g class="pin${f?" fav":""}" data-id="${p.id}"><title>${e(p.name)}</title><circle cx="${g.x}" cy="${g.y}" r="${s?15:10}" style="fill:var(--${p.art})"/></g>`}
- for(const g of[...grpn].reverse())if(g.L.length===1)for(const dy of[-20,30])if(frei(g.x,g.y+dy,g.L[0].name)){t+=`<text x="${g.x}" y="${g.y+dy}">${e(g.L[0].name)}</text>`;break}
- svg.querySelector(".lab").innerHTML=LAB.map(l=>{const q=T(l[1],l[2]);return frei(q[0],q[1],l[0])?`<text class="ort" x="${q[0]}" y="${q[1]}">${l[0]}</text>`:""}).join("");
- if(ich){const q=T(...ich);h+=`<circle cx="${q[0]}" cy="${q[1]}" r="9" fill="#1a73ff" stroke="#fff" stroke-width="3"/>`}
- svg.querySelector(".pins").innerHTML=h+t;
+/* Karte: Grundkarte und Satellitenbild auf Canvas, Orte und Namen als SVG darüber. 1 Einheit = 0,0001 Grad, Kartendaten in Viertel-Einheiten */
+const X=lo=>(lo-98.2)*1e4,Y=la=>(8.25-la)*1e4,WELT=[0,-500,3600,6700];
+const pfad=(L,z)=>L.map(a=>"M"+a[0]+" "+a[1]+"l"+a.slice(2).join(" ")+z).join("");
+for(const k in G)G[k]=pfad(G[k],k[0]==="r"&&k.length===2?"":"z");
+const PF=Object.fromEntries(Object.entries(G).map(([k,d])=>[k,new Path2D(d)]));
+const LAB=[["Phuket Town",7.8848,98.3892,1],["Patong",7.8975,98.2995,1],["Rawai",7.785,98.325,1],["Kata",7.8188,98.3045,1],["Karon",7.8475,98.2981,1],["Chalong",7.8465,98.3395,1],["Flughafen",8.111,98.315,1],["Kamala",7.9499,98.2838,0],["Surin",7.9758,98.2805,0],["Bang Tao",7.995,98.3,0],["Thalang",8.0294,98.3332,1],["Kathu",7.9107,98.3338,0],["Koh Kaeo",7.9518,98.3852,0],["Pa Khlok",8.0205,98.3991,0],["Mai Khao",8.146,98.312,0],["Wichit",7.8617,98.3788,0],
+ ["Koh Lone",7.7878,98.3708,0],["Koh Hae",7.7414,98.3655,0],["Koh Maphrao",7.9363,98.4274,0],["Koh Sirey",7.8901,98.4293,0],["Koh Naka Yai",8.0505,98.4664,0],["Racha Yai",7.6024,98.3654,0],["Koh Mai Thon",7.761,98.4785,0],
+ ["Andamanensee",7.93,98.232,2],["Bucht von Chalong",7.813,98.3625,2],["Bucht von Phang Nga",8.105,98.462,2],["Bucht von Patong",7.9035,98.279,3],["Bucht von Karon",7.8429,98.2846,3],["Bucht von Sapam",7.9625,98.4163,3]];
+const svg=$("svg"),blatt=$("blatt"),inh=$("inhalt"),cv=$("grund"),ziel2d=cv.getContext("2d");svg.innerHTML='<g class="lab"></g><g class="pins"></g>';
+const favs=D.favoriten.map(i=>by[i]),RUHE=matchMedia("(prefers-reduced-motion:reduce)"),NACHT=matchMedia("(prefers-color-scheme:dark)");
+let sat=false;try{sat=localStorage.getItem("phuket-sat")==="1"}catch{}
+const HELL={sea:"#a5dbe4",ufer:1,land:"#f5f2e8",stadt:"#eee8db",wood:"#cbe2b6",gruen:"#dcedc3",sand:"#ffe08a",see:"#a5dbe4",rand:"#7fb9bf",cas:"#d3c8b4",str:"#fff",cas1:"#dba84a",str1:"#ffdf94",relief:1},
+ DUNKEL={sea:"#10303a",ufer:.16,land:"#283230",stadt:"#333c3b",wood:"#223a2d",gruen:"#29452f",sand:"#a08a4e",see:"#10303a",rand:"#3c6a70",cas:"#1b2322",str:"#55625f",cas1:"#2b2a20",str1:"#94804c",relief:.7};
+const frisch=()=>{alt=null;draw()};
+const dunkel=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":NACHT.matches};
+/* Bilder erst laden, wenn sie gebraucht werden */
+const BILD={},hol=n=>{const b=BILD[n]??=Object.assign(new Image,{onload(){b.ok=1;frisch()},src:"karte/"+n+".webp"});return b.ok?b:null};
+const KACHEL=new Set("/*KACHELN*/".split(" "));
+let netz=null,netzAn=0;const feinnetz=()=>{if(!netzAn){netzAn=1;const s=document.createElement("script");s.src="karte/netz.js";s.onload=()=>{const m=new Map;for(const a of window.NETZ||[]){const k=Math.floor(a[0]/1200)+"/"+Math.floor(a[1]/1200);m.has(k)?m.get(k).push(a):m.set(k,[a])}netz=[...m].map(([k,L])=>{const[x,y]=k.split("/");return[x*300,y*300,new Path2D(pfad(L,""))]});delete window.NETZ;frisch()};s.onerror=()=>netzAn=0;document.head.append(s)}return netz};
+/* Vorrat: die Karte wird mit Rand vorgezeichnet und beim Schieben und Zoomen nur verschoben. Neu gezeichnet wird in Ruhe oder wenn der Vorrat nicht reicht */
+const vorrat=document.createElement("canvas"),cx=vorrat.getContext("2d"),RAND=1.36;let alt=null,ruhe=0;
+function grund(W,H){
+ const d=Math.min(devicePixelRatio||1,2.5,Math.sqrt(12e6/(W*H*RAND*RAND))),w=Math.round(W*d),h=Math.round(H*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;alt=null}
+ let q=alt&&v.s/alt.s;const deckt=()=>Math.abs(v.x-alt.x)*v.s*2<=W*(RAND*q-1)&&Math.abs(v.y-alt.y)*v.s*2<=H*(RAND*q-1);
+ clearTimeout(ruhe);if(!alt||q>1.7||!deckt()){vorzeichnen(W*RAND,H*RAND,d);alt={...v};q=1}else if(q!==1)ruhe=setTimeout(()=>{alt=null;draw()},140);
+ const bw=vorrat.width*q,bh=vorrat.height*q;ziel2d.imageSmoothingEnabled=q!==1;ziel2d.drawImage(vorrat,...(q===1?[Math.round,Math.round]:[n=>n,n=>n]).map((f,i)=>f(i?h/2+(alt.y-v.y)*v.s*d-bh/2:w/2+(alt.x-v.x)*v.s*d-bw/2)),bw,bh)}
+function vorzeichnen(W,H,d){
+ const w=Math.round(W*d),h=Math.round(H*d),k=v.s*d;if(vorrat.width!==w||vorrat.height!==h){vorrat.width=w;vorrat.height=h}
+ const ox=w/2-v.x*k,oy=h/2-v.y*k,F=dunkel()?DUNKEL:HELL,px=1/k,ab=[(0-ox)/k,(0-oy)/k,(w-ox)/k,(h-oy)/k];
+ const bildAn=(b,x,y,bw,bh)=>{const x0=Math.round(ox+x*k),y0=Math.round(oy+y*k);cx.drawImage(b,x0,y0,Math.round(ox+(x+bw)*k)-x0,Math.round(oy+(y+bh)*k)-y0)};
+ cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;const meer=sat?"#163e52":F.sea;cx.fillStyle=meer;cx.fillRect(0,0,w,h);cx.lineJoin=cx.lineCap="round";
+ const zeichnen=()=>cx.setTransform(k/4,0,0,k/4,ox,oy),linie=(p,f,b)=>{cx.strokeStyle=f;cx.lineWidth=b*d*4/k;cx.stroke(p)};
+ if(sat){const u=hol("sat");cx.imageSmoothingQuality="high";if(u)bildAn(u,0,-500,3600,7200);
+  if(k>.3)for(let ty=0;ty<12;ty++)for(let tx=0;tx<6;tx++){const x=tx*600,y=ty*600-500;if(!KACHEL.has(tx+"-"+ty)||x>ab[2]||x+600<ab[0]||y>ab[3]||y+600<ab[1])continue;const b=hol("s"+tx+"-"+ty);if(b)bildAn(b,x,y,600,600)}
+  zeichnen();cx.globalAlpha=.55;if(v.s>.5)linie(PF.r3,"#fff",.8);linie(PF.r2,"#fff",v.s>.3?1.3:.6);linie(PF.r1,"#ffe3a0",v.s>.3?2:1.1);cx.globalAlpha=1}
+ else{const u=hol("ufer"),r=hol("relief");if(u){cx.globalAlpha=F.ufer;bildAn(u,0,-500,3600,7200);cx.globalAlpha=1}
+  zeichnen();linie(PF.land,F.rand,v.s>.3?2.4:1.6);
+  for(const[n,f]of[["land",F.land],["stadt",F.stadt],["wood",F.wood],["gruen",F.gruen],["see",F.see]]){cx.fillStyle=f;cx.fill(PF[n],"evenodd")}
+  if(r){cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=F.relief*Math.min(.85,Math.max(.4,1.15-v.s*.3));cx.imageSmoothingQuality="high";bildAn(r,0,-500,3600,7200);cx.globalAlpha=1;zeichnen()}
+  cx.fillStyle=F.sand;cx.fill(PF.sand);linie(PF.sand,F.sand,v.s>.5?1:v.s>.2?1.6:.8);
+  const b=Math.min(3.4,Math.max(.55,v.s**.6*1.9));
+  if(v.s>.9&&feinnetz()){const N=netz.filter(n=>n[0]<ab[2]+100&&n[0]+400>ab[0]&&n[1]<ab[3]+100&&n[1]+400>ab[1]);if(v.s>1.5)for(const n of N)linie(n[2],F.cas,b*.75+1.2);for(const n of N)linie(n[2],F.str,v.s>1.5?b*.75:b*.55)}
+  if(v.s>.25){linie(PF.r3,F.cas,b+1.3);linie(PF.r2,F.cas,b*1.3+1.4)}linie(PF.r1,F.cas1,b*1.7+1.4);
+  linie(PF.r3,F.str,v.s>.25?b:.7);linie(PF.r2,F.str,v.s>.25?b*1.3:1.1);linie(PF.r1,F.str1,b*1.7)}
+ /* Kartenrand im Norden und Osten ausblenden */
+ {const y1=oy-500*k;if(y1>-400*k){const g=(cx.setTransform(1,0,0,1,0,0),cx.createLinearGradient(0,y1,0,y1+400*k));g.addColorStop(0,meer);g.addColorStop(1,meer+"00");cx.fillStyle=g;cx.fillRect(0,0,w,y1+400*k)}}
+ cx.setTransform(1,0,0,1,0,0);const x1=ox+3600*k;if(x1<w+400*k){const g=cx.createLinearGradient(x1-350*k,0,x1,0);g.addColorStop(0,meer+"00");g.addColorStop(1,meer);cx.fillStyle=g;cx.fillRect(x1-350*k,0,w,h)}
 }
+/* Teil der Karte, den Suche und Liste nicht verdecken */
+const platz=()=>{const H=svg.clientHeight;if(breit())return{o:0,h:H};const o=124,b=Math.min(blatt.classList.contains("zieht")?blatt.offsetHeight:HOCH[stufe]*H,H*.55);return{o,h:H-o-b}};
+const SMAX=6,SMIN=()=>Math.min(svg.clientHeight/(WELT[3]-WELT[1]),platz().h/4300),grenze=t=>{const W=svg.clientWidth,H=svg.clientHeight;t.s=Math.min(SMAX,Math.max(SMIN(),t.s));const y=H/2/t.s,a=WELT[1]+y,b=WELT[3]+(H-platz().o-platz().h)/t.s-y;t.y=a<b?Math.min(Math.max(t.y,a),b):Math.min(Math.max(t.y,WELT[1]),WELT[3]);t.x=Math.min(Math.max(t.x,WELT[0]),WELT[2]);return t};
+const mitte=(la,lo,s=v.s)=>{const q=platz();return{x:X(lo),y:Y(la)+(svg.clientHeight/2-(q.o+q.h/2))/s,s}};
+let lauf=0;const halt=()=>{cancelAnimationFrame(lauf);lauf=0};
+/* weich zum Ziel, bei weiten Wegen mit etwas Abstand dazwischen */
+const flug=(z,sofort)=>{halt();z=grenze({...z});if(sofort||RUHE.matches||!svg.dataset.ok){Object.assign(v,z);return draw()}
+ const a={...v},t0=performance.now(),weg=Math.hypot(z.x-a.x,z.y-a.y)*Math.min(a.s,z.s)/svg.clientWidth,T=Math.min(900,380+weg*220),tief=Math.min(.5,Math.max(0,weg-1)*.2);
+ const f=n=>{const t=Math.min(1,(n-t0)/T),q=t<.5?4*t**3:1-(2-2*t)**3/2,s=a.s*(z.s/a.s)**q*(1-tief*Math.sin(Math.PI*q)),u=Math.abs(z.s/a.s-1)<.02?q:(1/a.s-1/(a.s*(z.s/a.s)**q))/(1/a.s-1/z.s);
+  v.x=a.x+(z.x-a.x)*u;v.y=a.y+(z.y-a.y)*u;v.s=s;malen();if(t<1)lauf=requestAnimationFrame(f);else{lauf=0;Object.assign(v,z);malen()}};lauf=requestAnimationFrame(f)};
+const fit=(a,sofort)=>{const W=svg.clientWidth;if(!W)return;const s=Math.min(3,(W-(breit()?80:60))/(X(a[3])-X(a[2])),platz().h*.92/(Y(a[0])-Y(a[1])));flug(mitte((a[0]+a[1])/2,(a[2]+a[3])/2,s),sofort)};
+const insel=so=>fit([7.75,8.13,98.255,98.45],so===1);
+const alle=(L,min=.02,so)=>{if(!L.length||L.length>30)return insel(so);const a=L.map(p=>p.lat),o=L.map(p=>p.lng),la=[Math.min(...a),Math.max(...a)],lo=[Math.min(...o),Math.max(...o)],r=Math.max(min-(la[1]-la[0]),(la[1]-la[0])*.3)/2,s=Math.max(min-(lo[1]-lo[0]),(lo[1]-lo[0])*.3)/2;fit([la[0]-r,la[1]+r,lo[0]-s,lo[1]+s],so)};
+let grpn=[],bald=0;const draw=()=>{bald||=requestAnimationFrame(()=>{bald=0;malen()})};
+const ring=(g,r)=>{const n=g.L.length,z={};for(const p of g.L)z[p.art]=(z[p.art]||0)+1;const A=Object.entries(z);if(A.length===1)return`<circle cx="${g.x}" cy="${g.y}" r="${r}" style="fill:none;stroke:var(--${A[0][0]});stroke-width:4"/>`;let w=-Math.PI/2;const p=a=>(g.x+r*Math.cos(a)).toFixed(1)+" "+(g.y+r*Math.sin(a)).toFixed(1);
+ return A.map(([a,m])=>{const b=w+m/n*2*Math.PI,s=`<path d="M${p(w+.06)}A${r} ${r} 0 ${m/n>.5?1:0} 1 ${p(b-.06)}" style="stroke:var(--${a})"/>`;w=b;return s}).join("")};
+function malen(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;grund(W,H);const T=(la,lo)=>[(X(lo)-v.x)*v.s+W/2,(Y(la)-v.y)*v.s+H/2];
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.dataset.v=[v.x,v.y,v.s].map(n=>n.toFixed(3));
+ /* Eng liegende Orte zusammenfassen */
+ grpn=[];for(const p of zeig()){const[x,y]=T(p.lat,p.lng),g=p.id!==sel&&v.s<SMAX*.8&&grpn.find(g=>g.L[0].id!==sel&&Math.hypot(g.x-x,g.y-y)<33);if(g){g.L.push(p);const n=g.L.length;g.x+=(x-g.x)/n;g.y+=(y-g.y)/n}else grpn.push({x,y,L:[p]})}
+ const box=[],frei=(x,y,b,h=16)=>{const q=[x,y-h*.8,x+b,y+h*.25];if(q[0]<2||q[2]>W-2||box.some(c=>q[0]<c[2]&&q[2]>c[0]&&q[1]<c[3]&&q[3]>c[1]))return 0;box.push(q);return 1};
+ if(!breit()){const q=platz(),u=q.o+q.h;box.push([0,0,W,q.o-8],[W-64,u-(innerHeight>700?212:112),W,u],[0,u-76,192,u])}else box.push([W-64,H-230,W,H],[0,H-80,200,H]);
+ const da=g=>g.x>-60&&g.x<W+60&&g.y>-60&&g.y<H+60,klein=v.s<.2&&grpn.length>14,R=klein?11:13;grpn=grpn.filter(da).sort((a,b)=>(a.L[0].id===sel)-(b.L[0].id===sel)||a.y-b.y);
+ for(const g of grpn){const s=g.L.length===1&&g.L[0].id===sel,r=g.L.length>1?(g.L.length>9?20:17):R+2;box.push(s?[g.x-24,g.y-58,g.x+24,g.y+2]:[g.x-r,g.y-r,g.x+r,g.y+r])}
+ let h="",t="",l="";
+ for(const g of grpn){const p=g.L[0],n=g.L.length,s=n===1&&p.id===sel,x=g.x,y=g.y;
+  if(n>1){const r=n>9?18:15.5;h+=`<g class="pin grp"><title>${n} Orte</title><circle cx="${x}" cy="${y}" r="${r+2}"/>${ring(g,r)}<text x="${x}" y="${y+5}">${n}</text>${g.L.some(p=>p.fav)?`<path class="stern" style="stroke:#fff;stroke-width:3;fill:var(--sun)" transform="translate(${x+r*.35} ${y-r*1.45}) scale(.68)" d="${STERN}"/>`:""}</g>`;continue}
+  const z=merk.has(p.id)?["herz",HERZ]:p.fav?["stern",STERN]:null;
+  h+=s?`<g class="pin wahlpin" data-id="${p.id}"><title>${e(p.name)}</title><path d="M${x} ${y}c-5-9-21-17-21-33a21 21 0 0 1 42 0c0 16-16 24-21 33z" style="fill:var(--${p.art})" stroke="#fff" stroke-width="2.500"/><circle cx="${x}" cy="${y-33}" r="17" style="fill:var(--${p.art});filter:none;stroke-width:0"/>${p.foto?`<clipPath id="rund"><circle cx="${x}" cy="${y-33}" r="17"/></clipPath><image href="fotos/k-${p.foto.datei}" x="${x-17}" y="${y-50}" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#rund)"/>`:`<path class="z" transform="translate(${x-12} ${y-45})" d="${SYM[p.art]}"/>`}</g>`
+  :`<g class="pin" data-id="${p.id}"><title>${e(p.name)}</title><circle cx="${x}" cy="${y}" r="${R}" style="fill:var(--${p.art})"/><path class="z" transform="translate(${x-R*.65} ${y-R*.65}) scale(${R*1.3/24})" d="${SYM[p.art]}"/>${z?`<path class="${z[0]}" transform="translate(${x+R*.15} ${y-R*1.35}) scale(.58)" d="${z[1]}"/>`:""}</g>`}
+ const orte=arten=>{for(const[n,la,lo,a]of LAB)if(arten.includes(a)&&(a!==3||v.s>.35)){const[x,y]=T(la,lo),b=n.length*(a===1?8.4:7)+6;if(x>-80&&x<W+80&&y>-20&&y<H+20&&frei(x-b/2,y,b))l+=`<text class="ort ${a===1?"g":a>1?"w":""}" x="${x}" y="${y}">${n}</text>`}};
+ /* Von weitem zählen die Ortsnamen, aus der Nähe die Lokale und Strände */
+ if(v.s<.3)orte([1,2]);
+ for(const g of[...grpn].reverse())if(g.L.length===1){const n=g.L[0].name,s=g.L[0].id===sel,b=n.length*7.3+6,r=s?24:R+4;
+  for(const[x,y,q]of s?[[g.x+27,g.y-28,0],[g.x-27-b,g.y-28,2],[g.x-b/2,g.y+18,1]]:[[g.x+r,g.y+5,0],[g.x-r-b,g.y+5,2],[g.x-b/2,g.y+r+12,1],[g.x-b/2,g.y-r-4,1]])if(frei(x,y,b)){t+=`<text x="${q===1?x+b/2:q?x+b:x}" y="${y}" text-anchor="${["start","middle","end"][q]}">${e(n)}</text>`;break}}
+ orte(v.s<.3?[0]:[1,0,2,3]);
+ svg.querySelector(".lab").innerHTML=l;
+ if(ich){const q=T(...ich);h+=`<circle class="hier" cx="${q[0]}" cy="${q[1]}" r="9" fill="#1a73ff"/><circle cx="${q[0]}" cy="${q[1]}" r="9" fill="#1a73ff" stroke="#fff" stroke-width="3"/>`}
+ svg.querySelector(".pins").innerHTML=h+t;
+ const m=[50,20,10,5,2,1,.5,.2,.1].find(m=>m*90.4*v.s<88)||.1,M=$("masstab");M.firstChild.style.width=m*90.4*v.s+"px";M.querySelector("b").textContent=m<1?m*1000+" m":m+" km";
+}
+const satz=()=>{$("map").classList.toggle("sat",sat);const b=$("satan");b.firstChild.textContent=sat?"Karte":"Satellit";b.setAttribute("aria-label",sat?"Zur Karte wechseln":"Zum Satellitenbild wechseln");b.style.backgroundImage=sat?"linear-gradient(120deg,#a5dbe4 38%,#ffe08a 38% 44%,#cbe2b6 44%)":"url(karte/mini.webp)";$("masstab").querySelector("span").textContent=sat?"© Copernicus Sentinel":"© OpenStreetMap"};satz();
+$("satan").onclick=()=>{sat=!sat;try{localStorage.setItem("phuket-sat",+sat)}catch{}satz();frisch()};
+NACHT.addEventListener("change",frisch);new MutationObserver(frisch).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 const passt=p=>(!art||p.art===art)&&(!grp||p.gruppe===grp)&&[...nur].every(n=>n==="fav"?p.fav:n==="auf"?offen(p)?.auf:n==="thai"?p.beliebt:merk.has(p.id));
 const zeig=()=>{const s=$("q").value.trim().toLowerCase();return P.filter(p=>passt(p)&&(!s||[p.name,p.thai,p.text,p.praktisch,ART[p.art],GRP[p.gruppe]].join(" ").toLowerCase().includes(s))).sort(ORD[sort])};
 const orteN=n=>n===1?"1 Ort":n+" Orte";
@@ -183,7 +259,7 @@ const taste=(d,w,n,an)=>`<button data-${d}="${w}" aria-pressed="${!!an}">${n}</b
 function liste(){const L=zeig(),k=nur.size+(sort!=="nah")+(["cafe","aktiv","markt"].includes(art)?1:0);
  $("zahl").textContent=orteN(L.length)+(art?" · "+ART[art]:"");if(sel)$("zahl").textContent=ART[by[sel].art];$("fn").textContent=k?`Filter (${k})`:"Filter";$("fzu").textContent=orteN(L.length)+" anzeigen";
  if(!sel){const G=art==="essen"&&!grp&&!$("q").value?Object.keys(GRP):null;inh.innerHTML=!L.length?`<p style="padding:14px 0">Kein Ort passt zu dieser Auswahl.</p><button data-weg>Filter zurücksetzen</button>`:G?G.map(g=>{const l=L.filter(p=>p.gruppe===g);return l.length?`<h2>${GRP[g]}</h2>${l.map(zeile).join("")}`:""}).join(""):L.map(zeile).join("")}
- $("chips").innerHTML=art==="essen"?taste("art","essen","Essen ×",1)+Object.entries({frueh:"Frühstück",thai:"Thai-Küche",fisch:"Fisch",abend:"Abend"}).map(([g,n])=>taste("grp",g,n,g===grp)).join(""):["strand","essen","blick"].map(a=>taste("art",a,ART[a],a===art)).join("")+taste("nur","fav","Favoriten",nur.has("fav"));
+ $("chips").innerHTML=art==="essen"?taste("art","essen",ai("essen")+"Essen ×",1)+Object.entries({frueh:"Frühstück",thai:"Thai-Küche",fisch:"Fisch",abend:"Abend"}).map(([g,n])=>taste("grp",g,n,g===grp)).join(""):["strand","essen","blick"].map(a=>taste("art",a,ai(a)+ART[a],a===art)).join("")+taste("nur","fav",ai("sun").replace('">',';color:#2b2000">')+"Favoriten",nur.has("fav"));
  $("wart").innerHTML=Object.entries(ART).map(([a,n])=>taste("art",a,n,a===art)).join("");$("wnur").innerHTML=Object.entries(NUR).map(([a,n])=>taste("nur",a,n,nur.has(a))).join("");$("wsort").innerHTML=Object.entries(SORT).map(([a,n])=>taste("sort",a,n,a===sort)).join("")}
 const neu=()=>{if(sel)return geh("orte");liste();inh.scrollTop=0;alle(zeig(),.05)};
 /* Blatt mit drei Höhen */
@@ -197,16 +273,16 @@ const stelle=n=>{stufe=n;$("orte").dataset.stufe=n;$("orte").style.setProperty("
  g.addEventListener("click",()=>{if(weit<6)stelle(stufe===2?0:stufe+1)})}
 let listenort=0;
 function detail(p){if(!sel)listenort=inh.scrollTop;sel=p.id;if(!zeig().includes(p)){art=grp="";nur.clear();$("q").value=""}liste();
- inh.innerHTML=`<div class="det"><button data-zurueck style="justify-self:start;border:0;padding-inline:0;color:var(--acc)">‹ Alle Orte</button>${p.foto?`<figure>${bild(p,"gross")}<figcaption>${nachweis(p.foto)}</figcaption></figure>`:""}<h2>${e(p.name)}${p.thai?` <span class="th" lang="th" style="font-weight:400;font-size:19px">${e(p.thai)}</span>`:""}</h2><p>${stern(p)} &nbsp;${status(p)}</p><p>${e(p.text)}</p>${mehr(p)}${akt(p)}${src(p)}</div>`;
- inh.scrollTop=0;if(stufe!==1&&!breit())stelle(1);if(svg.clientWidth){v.s=Math.max(v.s,.45);mitte(p.lat,p.lng);draw()}}
+ inh.innerHTML=`<div class="det"><button data-zurueck style="justify-self:start;border:0;padding-inline:0;color:var(--acc)">‹ Alle Orte</button><h2>${e(p.name)}${p.thai?` <span class="th" lang="th" style="font-weight:400;font-size:19px">${e(p.thai)}</span>`:""}</h2><p>${stern(p)} &nbsp;${status(p)}</p>${p.foto?`<figure>${bild(p,"gross")}<figcaption>${nachweis(p.foto)}</figcaption></figure>`:""}<p>${e(p.text)}</p>${mehr(p)}${akt(p)}${src(p)}</div>`;
+ inh.scrollTop=0;if(stufe!==1&&!breit())stelle(1);if(svg.clientWidth){flug(mitte(p.lat,p.lng,Math.max(v.s,.55)))}}
 function schliess(){if(!sel)return;sel=null;liste();inh.scrollTop=listenort;draw()}
 /* Start und Merkliste */
-const mini=p=>`<svg class="bild" viewBox="${X(p.lng)-150} ${Y(p.lat)-90} 300 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#umriss" fill="var(--land)" stroke="var(--shore)" stroke-width="6" paint-order="stroke"/><use href="#wald" fill="var(--wood)"/><use href="#strassen" fill="none" stroke="var(--road)" stroke-width="3"/><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="13" style="fill:var(--${p.art})" stroke="#fff" stroke-width="4"/></svg>`;
+const mini=p=>`<svg class="bild" viewBox="${X(p.lng)-150} ${Y(p.lat)-90} 300 180" style="background:var(--sea)" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="scale(.25)"><use href="#umriss" fill="var(--land)" stroke="var(--shore)" stroke-width="20" paint-order="stroke"/><use href="#wald" fill="var(--wood)"/><use href="#sand" fill="#f3d98b"/><use href="#strassen" fill="none" stroke="var(--road)" stroke-width="12"/></g><circle cx="${X(p.lng)}" cy="${Y(p.lat)}" r="13" style="fill:var(--${p.art})" stroke="#fff" stroke-width="4"/></svg>`;
 const kachel=p=>`<article class="fk"><button data-ort="${p.id}">${bild(p,"bild")||mini(p)}<h3>${e(p.name)}</h3><span>${stern(p)}</span><br><span class="k">${status(p)||punkt(p.praktisch)}</span></button>${mb(p)}</article>`;
-document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="umriss" d="${pa(G.land,"Z")}"/><path id="wald" d="${pa(G.wood,"Z")}"/><path id="strassen" d="${pa(G.primary,"")+pa(G.secondary,"")+pa(G.tertiary,"")}"/></defs></svg>`);
+document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="umriss" d="${G.land}"/><path id="wald" d="${G.wood}"/><path id="sand" d="${G.sand}"/><path id="strassen" d="${G.r1+G.r2+G.r3}"/></defs></svg>`);
 $("intro").textContent=`${P.length} Orte zum Baden, Essen und Staunen. Alle mit mindestens 4,4 Sternen bei Google.`;
 if(D.titelfoto){$("hbild").src="fotos/"+D.titelfoto.datei;$("hbild").hidden=false}
-$("kat").innerHTML=Object.entries(ART).map(([a,n])=>{const f=D.kacheln[a];return`<button data-kat="${a}" class="${f?"mit":""}">${f?`<img src="fotos/${f}" alt="" loading="lazy">`:`<i class="dot" style="background:var(--${a});margin-bottom:auto;width:16px;height:16px"></i>`}<b>${n==="Aussicht"?"Aussicht und Tempel":n}</b><span>${orteN(P.filter(p=>p.art===a).length)}</span></button>`}).join("");
+$("kat").innerHTML=Object.entries(ART).map(([a,n])=>{const f=D.kacheln[a];return`<button data-kat="${a}" class="${f?"mit":""}">${f?`<img src="fotos/${f}" alt="" loading="lazy">`:ai(a)}<b>${n==="Aussicht"?"Aussicht und Tempel":n}</b><span>${orteN(P.filter(p=>p.art===a).length)}</span></button>`}).join("");
 $("favs").innerHTML=favs.map(kachel).join("");
 $("tipps").innerHTML=P.filter(p=>p.beliebt&&!p.fav&&p.anzahl>=200&&["essen","markt","strand"].includes(p.art)).sort(ORD.gut).slice(0,6).map(p=>`<li>${zeile(p)}</li>`).join("");
 $("allethai").textContent=`Alle ${P.filter(p=>p.beliebt).length} Orte ansehen, die Thais mögen`;
@@ -216,7 +292,7 @@ $("satz").innerHTML=D.saetze.map((s,i)=>`<button data-satz="${i}"><b lang="th">$
 $("stand").textContent=D.stand;$("ver").textContent="Version "+D.version;
 const teiltext=()=>{const L=P.filter(p=>merk.has(p.id));return"Meine Phuket-Auswahl:\n"+L.map(p=>"• "+p.name+" ("+ART[p.art]+")").join("\n")+(WEB?"\n\n"+location.origin+location.pathname+"?m="+L.map(p=>p.id).join(","):"")};
 function merkliste(){const L=P.filter(p=>merk.has(p.id));$("n").textContent=L.length||"";$("teilen").hidden=!L.length;$("mliste").innerHTML=L.map(kachel).join("")||`<div><p>Noch nichts gemerkt.</p><p><a class="btn main" style="margin-top:12px" href="#orte">Orte ansehen</a></p></div>`;$("wa").href="https://wa.me/?text="+encodeURIComponent(teiltext())}
-const sichern=()=>{try{localStorage.setItem("phuket-merk",JSON.stringify([...merk]))}catch{}merkliste();if(nur.has("merk")&&!sel){liste();draw()}};
+const sichern=()=>{try{localStorage.setItem("phuket-merk",JSON.stringify([...merk]))}catch{}merkliste();if(nur.has("merk")&&!sel)liste();draw()};
 /* Bereiche */
 const SEK=["start","orte","merken","wissen"];let da="",tief=0;
 function sicht(h){let[id,ort]=h.split("/");if(!SEK.includes(id))id="start";
@@ -244,27 +320,30 @@ $("q").onfocus=()=>{if(!breit())stelle(1)};
 $("mkarte").onclick=()=>{art=grp="";nur=new Set(["merk"]);$("q").value="";sel=null;geh("orte");liste();alle(zeig())};
 $("kopie").onclick=async()=>{const t=teiltext();try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)return toast("Kopieren ging nicht, bitte WhatsApp nehmen")}toast("Text ist kopiert")};
 /* Kartenbedienung */
-const zoom=(k,cx=svg.clientWidth/2,cy=svg.clientHeight/2)=>{const W=svg.clientWidth/2,h=svg.clientHeight/2,n=Math.min(4,Math.max(.05,v.s*k)),x=v.x+(cx-W)/v.s,y=v.y+(cy-h)/v.s;v.x=x-(cx-W)/n;v.y=y-(cy-h)/n;v.s=n;draw()};
-$("zin").onclick=()=>zoom(1.6);$("zout").onclick=()=>zoom(1/1.6);$("zall").onclick=insel;
-const pt=new Map();let weg=0;const pos=(ev,s=svg)=>{const r=s.getBoundingClientRect();return[ev.clientX-r.left,ev.clientY-r.top]};
-svg.addEventListener("pointerdown",ev=>{pt.set(ev.pointerId,pos(ev));if(pt.size===1)weg=0});
+const ziel=(k,px=svg.clientWidth/2,py=svg.clientHeight/2)=>{const W=svg.clientWidth/2,H=svg.clientHeight/2,n=Math.min(SMAX,Math.max(SMIN(),v.s*k));return{x:v.x+(px-W)/v.s-(px-W)/n,y:v.y+(py-H)/v.s-(py-H)/n,s:n}};
+const sichtbar=()=>{const q=platz();return[svg.clientWidth/2,q.o+q.h/2]};
+$("zin").onclick=()=>flug(ziel(1.9,...sichtbar()));$("zout").onclick=()=>flug(ziel(1/1.9,...sichtbar()));$("zall").onclick=insel;
+const pt=new Map();let weg=0,tempo=[0,0],zeit=0,tipp=0;const pos=(ev,s=svg)=>{const r=s.getBoundingClientRect();return[ev.clientX-r.left,ev.clientY-r.top]};
+svg.addEventListener("pointerdown",ev=>{halt();tempo=[0,0];pt.set(ev.pointerId,pos(ev));if(pt.size===1)weg=0});
 addEventListener("pointermove",ev=>{if(!pt.has(ev.pointerId))return;const o=pt.get(ev.pointerId),n=pos(ev);
- if(pt.size===2){const q=[...pt].find(z=>z[0]!==ev.pointerId)[1],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(n[0]-q[0],n[1]-q[1]);if(a>0)zoom(b/a,(n[0]+q[0])/2,(n[1]+q[1])/2);weg=9}
- else{weg+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(weg>4){v.x-=(n[0]-o[0])/v.s;v.y-=(n[1]-o[1])/v.s;draw()}}pt.set(ev.pointerId,n)});
-for(const t of["pointerup","pointercancel"])addEventListener(t,ev=>pt.delete(ev.pointerId));
-svg.addEventListener("click",ev=>{if(weg>4)return;const q=pos(ev);let b=null,m=28;for(const g of grpn){const d=Math.hypot(g.x-q[0],g.y-q[1]);if(d<m){m=d;b=g}}
- if(!b){if(sel)geh("orte");else if(!breit())stelle(0);return}if(b.L.length===1)geh("orte/"+b.L[0].id);else{if(sel)geh("orte");alle(b.L,.0015)}});
-svg.addEventListener("wheel",ev=>{ev.preventDefault();zoom(Math.exp(-ev.deltaY*.0025),...pos(ev))},{passive:false});
+ if(pt.size===2){const q=[...pt].find(z=>z[0]!==ev.pointerId)[1],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(n[0]-q[0],n[1]-q[1]),m=[(o[0]+q[0])/2,(o[1]+q[1])/2];if(a>0){const z=ziel(b/a,...m);z.x-=(n[0]-o[0])/2/z.s;z.y-=(n[1]-o[1])/2/z.s;Object.assign(v,grenze(z));draw()}weg=9}
+ else{const dx=n[0]-o[0],dy=n[1]-o[1],dt=Math.max(1,ev.timeStamp-zeit);weg+=Math.hypot(dx,dy);if(weg>4){Object.assign(v,grenze({x:v.x-dx/v.s,y:v.y-dy/v.s,s:v.s}));tempo=[tempo[0]*.6+dx/dt*.4,tempo[1]*.6+dy/dt*.4];draw()}}zeit=ev.timeStamp;pt.set(ev.pointerId,n)});
+/* Karte gleitet nach dem Loslassen aus */
+const los=ev=>{if(!pt.delete(ev.pointerId)||pt.size||weg<5||ev.timeStamp-zeit>60||RUHE.matches||Math.hypot(...tempo)<.15)return;let l=performance.now();const f=n=>{const dt=Math.min(40,Math.max(0,n-l));l=n;const b=Math.exp(-dt/260);Object.assign(v,grenze({x:v.x-tempo[0]*dt/v.s,y:v.y-tempo[1]*dt/v.s,s:v.s}));tempo=tempo.map(t=>t*b);malen();lauf=Math.hypot(...tempo)>.02?requestAnimationFrame(f):0};lauf=requestAnimationFrame(f)};
+for(const t of["pointerup","pointercancel"])addEventListener(t,los);
+svg.addEventListener("click",ev=>{if(weg>4)return;const q=pos(ev);let b=null,m=28;for(const g of grpn){const s=g.L[0].id===sel,d=Math.min(Math.hypot(g.x-q[0],g.y-q[1]),s?Math.hypot(g.x-q[0],g.y-33-q[1]):99);if(d<m){m=d;b=g}}
+ if(!b){const n=ev.timeStamp;if(n-tipp<320){tipp=0;return flug(ziel(2.2,...q))}tipp=n;setTimeout(()=>{if(tipp!==n)return;if(sel)geh("orte");else if(!breit())stelle(0)},330);return}if(b.L.length===1)geh("orte/"+b.L[0].id);else{if(sel)geh("orte");alle(b.L,.0015)}});
+svg.addEventListener("wheel",ev=>{ev.preventDefault();halt();Object.assign(v,grenze(ziel(Math.exp(-ev.deltaY*(ev.ctrlKey?.01:.0025)),...pos(ev))));draw()},{passive:false});
 /* Nur als eigene Webseite */
 if(WEB){
  for(const[r,h]of[["manifest","manifest.webmanifest"],["apple-touch-icon","icons/apple-touch-icon.png"],["icon","icons/icon-192.png"]]){const l=document.createElement("link");l.rel=r;l.href=h;document.head.append(l)}
  if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
- if(navigator.geolocation){$("ich").hidden=false;$("ich").onclick=()=>navigator.geolocation.getCurrentPosition(g=>{ich=[g.coords.latitude,g.coords.longitude];if(ich[0]<7.7||ich[0]>8.3||ich[1]<98.2||ich[1]>98.55)return toast("Du bist gerade nicht auf Phuket");v.s=Math.max(v.s,.3);mitte(...ich);draw()},()=>toast("Standort ist nicht freigegeben"))}
+ if(navigator.geolocation){$("ich").hidden=false;$("ich").onclick=()=>navigator.geolocation.getCurrentPosition(g=>{ich=[g.coords.latitude,g.coords.longitude];if(ich[0]<7.7||ich[0]>8.3||ich[1]<98.2||ich[1]>98.55)return toast("Du bist gerade nicht auf Phuket");flug(mitte(...ich,Math.max(v.s,.5)))},()=>toast("Standort ist nicht freigegeben"))}
  fetch("https://api.open-meteo.com/v1/forecast?latitude=7.78&longitude=98.32&daily=temperature_2m_max,precipitation_probability_max&timezone=Asia%2FBangkok&forecast_days=5").then(r=>r.json()).then(w=>{$("wetter").innerHTML=`<h3 style="margin-top:22px">Vorhersage für Rawai</h3><dl class="reihe">${w.daily.time.map((t,i)=>`<dt>${new Date(t+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"numeric"})}</dt><dd>${Math.round(w.daily.temperature_2m_max[i])} Grad, Regen ${+w.daily.precipitation_probability_max[i]} %</dd>`).join("")}</dl>`}).catch(()=>{});
  const g=(new URLSearchParams(location.search).get("m")||"").split(",").filter(i=>by[i]);
  if(g.length){$("gtext").textContent="Mit dir geteilt: "+g.map(i=>by[i].name).join(", ");$("geteilt").hidden=false;$("gnehmen").onclick=()=>{g.forEach(i=>merk.add(i));sichern();$("geteilt").hidden=true;geh("merken")}}
 }
 merkliste();liste();sicht(location.hash.slice(1));
-new ResizeObserver(()=>{if(!svg.clientWidth)return;if(!svg.dataset.ok){svg.dataset.ok=1;if(sel){v.s=.45;mitte(by[sel].lat,by[sel].lng)}else return alle(zeig(),.05)}draw()}).observe(svg);
+new ResizeObserver(()=>{if(!svg.clientWidth)return;if(!svg.dataset.ok){svg.dataset.ok=1;if(sel)Object.assign(v,mitte(by[sel].lat,by[sel].lng,.55));else return alle(zeig(),.05,1)}draw()}).observe(svg);
 }
 </script></body></html>

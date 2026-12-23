@@ -92,10 +92,10 @@ const orte=R.map(z=>{let [name,thai,art,lat,lng,g,c,zeit,text,prak,bel,...x]=z;x
  if(bel)p.beliebt=bel;if(fav)p.fav=true;
  p.quellen=[...(a?.[8]||[]),...(wl?[WL(wl)]:[]),...(name==="Kata Beach"?gm:[]),...(name==="Laem Sai Seafood"?[WL("Meerblick")]:[])].map(q=>q[0]==="Wongnai"?["Wongnai",q[1]]:q);
  if(!p.text||!(p.google>=4.4)||!(p.anzahl>50)||p.zeiten&&p.zeiten.length!==7)throw JSON.stringify(p);return p});
-const D={version:"3.0",stand:"22.12.2026",titelfoto:FOTO.titel,kacheln:FOTO.kacheln,weitereFotos:FOTO.weitere,
+const D={version:"3.1",stand:"22.12.2026",titelfoto:FOTO.titel,kacheln:FOTO.kacheln,weitereFotos:FOTO.weitere,
 favoriten:["nai-harn","kata-beach","fischmarkt-rawai","ali-s-bbq-nai-harn","red-chair"],
 termine:[["Sa 9.","Kindertag, an Ausflugszielen ist viel los"],["So 10.","Sonntagsmarkt Lard Yai ab 16 Uhr"],["Mi 13.","Start der Thailand International Boat Show"],["Do 14.","Start des Boat Festivals im Boat Lagoon"],["So 17.","Sonntagsmarkt Lard Yai ab 16 Uhr"]],
 saetze:[["ไม่เผ็ด","mai phet","Nicht scharf"],["เผ็ดน้อย","phet noi","Wenig scharf"],["เท่าไหร่","thao rai","Wie viel kostet das?"],["เช็คบิล","tschek bin","Die Rechnung bitte"],["อร่อยมาก","aroi mak","Sehr lecker"],["ขอบคุณ","khop khun","Danke. Männer hängen khrap an, Frauen kha"]],orte};
 if(new Set(orte.map(p=>p.id)).size!==orte.length)throw"doppelt";
-const html=fs.readFileSync(B+"/tpl.html","utf8").replace("/*DATA*/",()=>JSON.stringify(D,null,1).replace(/</g,"\\u003c")).replace("/*MAP*/",()=>fs.readFileSync(B+"/map.json","utf8").trim());
+const html=fs.readFileSync(B+"/tpl.html","utf8").replace("/*DATA*/",()=>JSON.stringify(D,null,1).replace(/</g,"\\u003c")).replace("/*KACHELN*/",()=>fs.readdirSync(path.join(B,"../karte")).map(f=>f.match(/^s(\d+-\d+)\.webp$/)?.[1]).filter(Boolean).join(" ")).replace("/*MAP*/",()=>fs.readFileSync(B+"/map.json","utf8").trim());
 fs.writeFileSync(Z+"/index.html",html);console.log(orte.length,"Orte",html.length,Object.entries(orte.reduce((a,p)=>(a[p.art]=(a[p.art]||0)+1,a),{})).join(" "),"ohne Quelle:",orte.filter(p=>!p.quellen.length).length,"ohne Thai:",orte.filter(p=>!p.thai).map(p=>p.name).join(", "));
