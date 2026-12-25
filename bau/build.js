@@ -64,6 +64,7 @@ Gibbon-Projekt|โครงการคืนชะนีสู่ป่า|akti
 Ni Massage||massage|7.7692|98.3151|4.7|413|9-23|Massagesalon zwischen Nai Harn und Kap Promthep. Beliebt sind Thai-, Öl- und Fußmassagen.|Termin auch online buchbar||Ni Massage Rawai Phuket
 You Massage and Hair Spa||massage|7.8138|98.3393|4.9|457|10-22|Modernes Spa an der Wiset Road Richtung Chalong. Thai-, Öl- und Fußmassagen, dazu Kopf- und Haarbehandlungen.|Termin auch online buchbar||You Massage and Hair Spa Rawai Phuket
 Nua Thai Massage||massage|7.8139|98.3399|4.9|340|10-21|Ruhiges Spa der gehobenen Art an der Fisherman Way. Gäste loben vor allem die Atmosphäre.|60 Minuten etwa 950 bis 1.300 Baht, online buchbar||Nua Thai Massage Fisherman Way Rawai Phuket
+Ton Mai Spa|ต้นไม้สปาราไวย์|massage|7.7794|98.3286|4.7|2712|9-23|Garten-Spa an der Wiset Road mit Dampfbad, Sauna, Eisbad und Pool, dazu Massagen für Schultern, Nacken und Rücken. Auch gut an einem Regentag.|Tageseintritt etwa 200 Baht, Handtuch etwa 20 Baht||Ton Mai Spa & Massage Rawai Phuket
 Opol Rose Massage||massage|7.7734|98.3237|4.9|324|9-23|Einfacher, gepflegter Salon mitten in Rawai mit freundlichem Team. Beliebt sind Öl-, Thai- und Fußmassagen.|||Opol Rose Massage Rawai Phuket
 Phuket Mining Museum|พิพิธภัณฑ์เหมืองแร่ภูเก็ต|aktiv|7.9333|98.3495|4.4|708|9-16/9-16/9-16/9-16/9-16/9-16/10-16|Geschichte des Zinnabbaus in Kathu, eine gute Idee für einen Regentag.||
 Kap Promthep||blick|7.7618|98.3053|4.7|19383||Der bekannteste Sonnenuntergang der Insel. Voll, aber schön.|Frei, 60 bis 90 Minuten vorher da sein|Hier sind abends viele Thais
@@ -84,7 +85,7 @@ Naka-Wochenendmarkt||markt|7.8807|98.3656|4.4|12394|zu/zu/zu/zu/zu/16-22/16-22||
 Markt am Thepnimit-Tempel|ตลาดนัดวัดเทพนิมิตร|markt|7.8617|98.3682|4.5|1319|zu/14-20/zu/14-20/14-20/zu/14-20|Nachmittagsmarkt am Tempel zwischen Chalong und der Stadt.||||
 Samkhong Boat Plaza Market||markt|7.9255|98.3774|4.4|662|zu/13:30-20/13:30-20/13:30-20/zu/13:30-20/13:30-20|Nachbarschaftsmarkt im Norden der Stadt.||||Samkhong Boat Plaza Market Phuket
 Indy Market|หลาดปล่อยของ|markt|7.8863|98.3917|4.4|1950|zu/zu/16-22:30/16-22:30/16-22:30/zu/zu|Kleiner Abendmarkt in der Altstadt mit Essen und Livemusik.||||Phuket Indy Night Market`.trim().split("\n").map(l=>l.split("|"));
-const INS={Brauhaus:"brauhaus","You Massage and Hair Spa":"you-massage-and-hair-spa/","Nua Thai Massage":"nua-thai-massage/","Opol Rose Massage":"opol-rose-massage/"};
+const INS={Brauhaus:"brauhaus","You Massage and Hair Spa":"you-massage-and-hair-spa/","Nua Thai Massage":"nua-thai-massage/","Opol Rose Massage":"opol-rose-massage/","Ton Mai Spa":"ton-mai-spa-massage-rawai-phuket/"};
 const slug=n=>n.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const GR={frueh:"Crispy Pork Ji Hong,Bang Jiam Dim Sum,Roti Thaew Nam,Roti Chaofa,Aroon Po Chana,Chuan Heang Dim Sum,Eiab Dim Sum,Baan Chalong Nom Jeen,Somjit Noodles Chalong,Mee Sapam,Mee Ao Gea,Prawn Noodle Ao Ke",fisch:"Bang Pae Seafood,Laem Sai Seafood,Kan Eang,Coconut Seafood 2,Laem Ka Noi Seafood,Chaiyo Seafood,Nai Suan Indy Seafood",abend:"Ali’s BBQ Nai Harn,Go Benz,Brauhaus,O-Tao Ji Pien,Lob-Baan,Issan Classic,Chai Thai Food",thai:"Mor Mu Dong,Nam Yoi,Ko Tee Sangkasi,Ton Mayom,Krua Baan Platong,Kin-Kub-Ei,Krua Praya,Peang Prai,Chomchan,KaLa by Tan,Red Chair"};
 const FOTO=fs.existsSync(B+"/fotos.json")?JSON.parse(fs.readFileSync(B+"/fotos.json","utf8")):{orte:{},kacheln:{}};
@@ -99,7 +100,7 @@ const orte=R.map(z=>{let [name,thai,art,lat,lng,g,c,zeit,text,prak,bel,...x]=z;x
  if(bel)p.beliebt=bel;if(fav)p.fav=true;
  p.quellen=[...(a?.[8]||[]),...(wl?[WL(wl)]:[]),...(name==="Kata Beach"?gm:[]),...(INS[name]?[["phuket-insider.com","https://phuket-insider.com/en/places/"+INS[name]]]:[]),...(name==="Laem Sai Seafood"?[WL("Meerblick")]:[])].map(q=>q[0]==="Wongnai"?["Wongnai",q[1]]:q);
  if(!p.text||!(p.google>=4.4)||!(p.anzahl>50)||p.zeiten&&p.zeiten.length!==7)throw JSON.stringify(p);return p});
-const D={version:"3.3",stand:"22. bis 24.12.2026",titelfoto:FOTO.titel,kacheln:FOTO.kacheln,weitereFotos:FOTO.weitere,
+const D={version:"3.4",stand:"22. bis 26.12.2026",titelfoto:FOTO.titel,kacheln:FOTO.kacheln,weitereFotos:FOTO.weitere,
 favoriten:["nai-harn","kata-beach","fischmarkt-rawai","ali-s-bbq-nai-harn","red-chair"],
 termine:[["Sa 9.","Kindertag, an Ausflugszielen ist viel los"],["So 10.","Sonntagsmarkt Lard Yai ab 16 Uhr"],["Mi 13.","Start der Thailand International Boat Show"],["Do 14.","Start des Boat Festivals im Boat Lagoon"],["So 17.","Sonntagsmarkt Lard Yai ab 16 Uhr"]],
 saetze:[["ไม่เผ็ด","mai phet","Nicht scharf"],["เผ็ดน้อย","phet noi","Wenig scharf"],["เท่าไหร่","thao rai","Wie viel kostet das?"],["เช็คบิล","tschek bin","Die Rechnung bitte"],["อร่อยมาก","aroi mak","Sehr lecker"],["ขอบคุณ","khop khun","Danke. Männer hängen khrap an, Frauen kha"]],orte};

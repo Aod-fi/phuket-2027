@@ -193,6 +193,14 @@
    "lizenz": "CC BY-SA 2.0",
    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "quelle": "https://commons.wikimedia.org/wiki/File:Nai_Yang_Beach,_Phuket_(4448033875).jpg"
+  },
+  {
+   "datei": "massage.jpg",
+   "alt": "Klassische Thai-Massage (Symbolbild, Tara Angkor Hotel)",
+   "urheber": "Tara Angkor Hotel",
+   "lizenz": "CC BY 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/2.0",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Classical_Thai_Massage_at_Tara_Angkor_Hotel_(5918685202).jpg"
   }
  ],
  "kacheln": {
@@ -201,6 +209,7 @@
   "cafe": "cafe.jpg",
   "aktiv": "racha-yai.jpg",
   "blick": "samet-nangshe.jpg",
-  "markt": "lard-yai-sonntagsmarkt.jpg"
+  "markt": "lard-yai-sonntagsmarkt.jpg",
+  "massage": "massage.jpg"
  }
 }
