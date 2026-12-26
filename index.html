@@ -2,12 +2,12 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Phuket zusammen</title>
 <meta name="description" content="Strände, Lokale und Ausflüge auf Phuket im Januar, mit Karte und Merkliste.">
-<meta name="claude:search" content="Reiseführer für Freunde für Phuket im Januar 2027 mit Aods Favoriten, 80 gut bewerteten Orten, Inselkarte mit Satellitenbild, Öffnungszeiten, Merkliste zum Teilen per WhatsApp und Hinweisen zu Einreise, Fahrten und Wetter. Auch: Phuket-Guide, Restaurants Rawai, Kata, Nai Harn.">
+<meta name="claude:search" content="Reiseführer für Freunde für Phuket im Januar 2027 mit Aods Favoriten, 93 gut bewerteten Orten, Inselkarte mit Satellitenbild, Öffnungszeiten, Merkliste zum Teilen per WhatsApp und Hinweisen zu Einreise, Fahrten und Wetter. Auch: Phuket-Guide, Restaurants Rawai, Kata, Nai Harn.">
 <meta name="theme-color" content="#0b6670">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1719);--ink:light-dark(#142427,#ecf2f2);--soft:light-dark(#566668,#a5b5b6);--line:light-dark(#dfe6e6,#2a383a);--fill:light-dark(#f2f6f5,#182325);--acc:light-dark(#0b6670,#7fd0d6);--onacc:light-dark(#fff,#062a2e);--sea:light-dark(#bfdfe2,#15333a);--shore:light-dark(#9ccbd0,#1f4850);--land:light-dark(#f6f0df,#2b3633);--wood:light-dark(#dde8c8,#2f4438);--road:light-dark(#dccfae,#4c5750);--sun:light-dark(#ffcf4a,#f2bd35);--red:light-dark(#b3262f,#ff9a94);--green:light-dark(#0c6b32,#7fdc9f);
---strand:#1f6fb2;--essen:#c2453d;--cafe:#8a5a2b;--aktiv:#2f7d4f;--blick:#6b4fa0;--markt:#b06a00;--massage:#b03a7c;--tab:calc(60px + env(safe-area-inset-bottom))}
+--strand:#1f6fb2;--essen:#c2453d;--cafe:#8a5a2b;--aktiv:#2f7d4f;--blick:#6b4fa0;--markt:#b06a00;--massage:#b03a7c;--bar:#0f7c86;--tab:calc(60px + env(safe-area-inset-bottom))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Anuphan,"Segoe UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:var(--tab)}
@@ -41,6 +41,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .zeile{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 14px;text-align:left;font-weight:400;align-items:start;justify-content:initial}.zeile h3{display:flex;gap:8px;align-items:start}.zeile>div{display:grid;gap:2px}.zeile img{width:84px;height:84px;object-fit:cover;border-radius:12px}
 .zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 56px}
 .reihe{display:grid;grid-template-columns:96px 1fr;gap:0 16px;margin-top:14px}.reihe>*{padding-block:9px;border-top:1px solid var(--line);margin:0}.reihe dt{font-weight:600}
+.touren{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px;margin-top:14px}.touren article{border-top:1px solid var(--line);padding:16px 0 18px}.touren p{margin-top:4px}.touren .eck{font-weight:600}
 .hinweis{border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-width:80ch}.hinweis p{margin-top:6px}
 /* Orte: am Handy Karte mit hochziehbarer Liste, am Computer nebeneinander */
 #orte{position:fixed;inset:0 0 var(--tab);overflow:hidden;--h:46%}
@@ -71,7 +72,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padding:10px 0}footer li{font-size:15px;margin:4px 0}
 @media(min-width:900px){
  body{padding-bottom:0}:root{--tab:0px}#tabs{position:sticky;inset:0 0 auto;border:0;border-bottom:1px solid var(--line);justify-content:center;gap:8px;padding:0}#tabs a{flex:none;display:flex;align-items:center;gap:8px;height:55px;padding:0 18px;font-size:17px}
- .hero{min-height:min(540px,62vh)}.kat{grid-template-columns:repeat(7,1fr)}.kat>button:last-child:nth-child(odd){grid-column:auto}.kat button{height:170px}
+ .hero{min-height:min(540px,62vh)}.kat{grid-template-columns:repeat(8,1fr);gap:10px}.kat>button:last-child:nth-child(odd){grid-column:auto}.kat button{height:170px}
  .karten{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;margin-inline:0;padding-inline:0;gap:20px}#mliste{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
  #orte{inset:56px 0 0;display:grid;grid-template-columns:minmax(380px,460px) 1fr;grid-template-rows:auto minmax(0,1fr)}.suche{position:static;padding:14px 16px 6px;border-right:1px solid var(--line)}.suche input,.suche .z button{box-shadow:none;border:1px solid var(--line)}.chips{flex-wrap:wrap}
  .map{position:relative;grid-area:1/2/3/3}.chips button{box-shadow:none}#satan,#masstab{bottom:16px}#masstab{left:84px}#blatt{position:static;height:auto!important;box-shadow:none;border-radius:0;border-right:1px solid var(--line)}#griff{pointer-events:none;min-height:40px;padding-top:6px}#griff::before,#griff svg{display:none}.zoom{bottom:16px}#filter{margin:auto;border-radius:20px}}
@@ -89,8 +90,10 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
  <div class="hero"><img id="hbild" alt="" hidden><div class="w"><h1>Phuket im Januar</h1><p id="intro"></p><a class="btn" href="#orte"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Karte öffnen</a></div></div>
  <div class="band"><div class="w"><h2>Worauf habt ihr Lust?</h2><div class="kat" id="kat"></div></div></div>
  <div class="band"><div class="w"><h2>Aods Favoriten</h2><div class="karten" id="favs"></div></div></div>
+ <div class="band alt"><div class="w"><h2>Mit dem Boot raus</h2><p style="margin-top:8px;max-width:70ch">Vier Touren im Vergleich, alle mit Abholung und Essen. Im Januar ist das Meer meist ruhig.</p><div class="touren" id="touren"></div><p class="k">Preise pro Person, Stand Dezember 2026. Vor dem Buchen Abholort, Parkgebühr und Storno prüfen.</p></div></div>
  <div class="band"><div class="w"><h2>Geheimtipps, die auch Thais mögen</h2><ul class="tipps" id="tipps"></ul><button id="allethai" style="margin-top:14px"></button></div></div>
  <div class="band alt"><div class="w zwei"><div><h2>Im Januar los</h2><dl class="reihe" id="termine"></dl><p class="k" style="margin-top:12px">Mehr im <a href="https://www.evephuket.com/events/calendar/january-2027/">Veranstaltungskalender</a>.</p></div><div><h2>Wetter und Meer</h2><dl class="reihe"><dt>Tag</dt><dd>um 32 Grad, <a href="https://weatherspark.com/m/149059/1/Average-Weather-in-January-at-Phuket-International-Airport-Thailand">selten Regen</a></dd><dt>Nacht</dt><dd>um 23 Grad</dd><dt>Wasser</dt><dd>um 28 Grad</dd><dt>Sonne weg</dt><dd>gegen 18:25 Uhr</dd></dl><div id="wetter"></div></div></div></div>
+ <div class="band"><div class="w"><h2>Falls es doch regnet</h2><ul class="tipps" id="regen"></ul></div></div>
  <div class="band"><div class="w"><div class="hinweis"><h3>Freedom Beach und Nui Beach sind zu</h3><p>Freedom Beach ist seit 11. August 2026 gesperrt, ein Termin für die Öffnung steht nicht fest (<a href="https://www.explera.co.th/blog/2026-11-11-phuket-freedom-beach-closure-reclaim-access-agent-guide/">Stand November</a>). Nui Beach wurde im Juli geräumt und wird bewacht (<a href="https://www.phuket101.net/nui-beach/">Stand August</a>). Viele Reiseführer empfehlen beide noch.</p></div></div></div>
 </section>
 <section id="orte" hidden aria-label="Karte und Orte">
@@ -114,12 +117,12 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
  <div><h3>Baden</h3><p>Bei roter Flagge nicht ins Wasser. Nach Kontakt mit Quallen raus und zur Strandwache, sie hat Essig.</p></div>
  <div><h3>Notfall</h3><p>Rettungsdienst <a href="tel:1669">1669</a>, Touristenpolizei <a href="tel:1155">1155</a>.</p></div></div></div></div>
  <div class="band"><div class="w"><h2>Zum Zeigen im Lokal</h2><p class="k" style="margin-top:6px">Antippen, dann erscheint der Satz groß.</p><div class="satz" id="satz"></div></div></div>
- <footer><div class="w band"><details style="margin-bottom:14px"><summary>Fotos und Lizenzen</summary><ul id="credits" style="padding-left:20px"></ul></details><p style="max-width:78ch">Aufgenommen sind nur Orte mit mindestens 4,4 Sternen und mehr als 50 Bewertungen bei Google. Bewertungen, Preise und Zeiten sind vom <span id="stand"></span>, an Feiertagen können sie abweichen. „Bei Thais beliebt“ stützt sich auf das thailändische Portal Wongnai, wo auch gute Lokale oft nur um 4,0 liegen, und auf Berichte über einheimisches Publikum. Karte: © OpenStreetMap-Mitwirkende, Overture Maps. Satellitenbild: enthält veränderte Copernicus-Sentinel-Daten 2023 bis 2026. Höhen: Terrain Tiles von Mapzen, unter anderem aus SRTM-Daten.</p><p id="ver" style="margin-top:10px"></p></div></footer>
+ <footer><div class="w band"><details style="margin-bottom:14px"><summary>Fotos und Lizenzen</summary><ul id="credits" style="padding-left:20px"></ul></details><p style="max-width:78ch">Aufgenommen sind nur Orte mit mindestens 4,4 Sternen und mehr als 50 Bewertungen bei Google. Bei den Bootstouren steht die Quelle der Bewertung dabei. Bewertungen, Preise und Zeiten sind vom <span id="stand"></span>, an Feiertagen können sie abweichen. „Bei Thais beliebt“ stützt sich auf das thailändische Portal Wongnai, wo auch gute Lokale oft nur um 4,0 liegen, und auf Berichte über einheimisches Publikum. Karte: © OpenStreetMap-Mitwirkende, Overture Maps. Satellitenbild: enthält veränderte Copernicus-Sentinel-Daten 2023 bis 2026. Höhen: Terrain Tiles von Mapzen, unter anderem aus SRTM-Daten.</p><p id="ver" style="margin-top:10px"></p></div></footer>
 </section></main>
 <dialog id="gross"><b lang="th" id="gt"></b><p id="gd"></p><button id="gz">Schließen</button></dialog><dialog id="filter" aria-label="Filter"><h2>Filter</h2><h3>Art</h3><div class="wahl" id="wart"></div><h3>Nur anzeigen</h3><div class="wahl" id="wnur"></div><h3>Sortieren</h3><div class="wahl" id="wsort"></div><div class="a" style="margin-top:22px"><button class="main" id="fzu" style="flex:1"></button><button id="fweg">Zurücksetzen</button></div></dialog><div id="toast" role="status" hidden></div>
 <!-- Alle Inhalte hier pflegen. Keine Unterkünfte, Buchungen, Reisedaten oder Telefonnummern von Personen eintragen. -->
 <script type="application/json" id="trip-data">{
- "version": "3.4",
+ "version": "3.5",
  "stand": "22. bis 26.12.2026",
  "titelfoto": {
   "datei": "titel.jpg",
@@ -136,7 +139,8 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
   "aktiv": "racha-yai.jpg",
   "blick": "samet-nangshe.jpg",
   "markt": "lard-yai-sonntagsmarkt.jpg",
-  "massage": "massage.jpg"
+  "massage": "massage.jpg",
+  "bar": "bars.jpg"
  },
  "weitereFotos": [
   {
@@ -162,6 +166,14 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
    "lizenz": "CC BY 2.0",
    "lizenzUrl": "https://creativecommons.org/licenses/by/2.0",
    "quelle": "https://commons.wikimedia.org/wiki/File:Classical_Thai_Massage_at_Tara_Angkor_Hotel_(5918685202).jpg"
+  },
+  {
+   "datei": "bars.jpg",
+   "alt": "Segelboote zum Sonnenuntergang vor Nai Harn",
+   "urheber": "Phuket@photographer.net",
+   "lizenz": "CC BY 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/2.0",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Sunset_at_Nai_Harn_beach,_Phuket,_Thailand_01.jpg"
   }
  ],
  "favoriten": [
@@ -224,6 +236,56 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
    "khop khun",
    "Danke. Männer hängen khrap an, Frauen kha"
   ]
+ ],
+ "touren": [
+  {
+   "ziel": "Racha Yai und Coral Island",
+   "fuer": "Baden und Schnorcheln, kurze Fahrt",
+   "dauer": "5,5 bis 7 Stunden",
+   "preis": "ab etwa 48 US-Dollar",
+   "wert": 4.5,
+   "anzahl": 553,
+   "wo": "GetYourGuide",
+   "anbieter": "Phuket Paradise Travel",
+   "text": "Schnellboot ab dem Süden, Abholung auch in Rawai. Essen und Schnorchelausrüstung sind dabei.",
+   "link": "https://www.getyourguide.com/patong-l93618/phuket-racha-and-banana-beach-or-kahung-beach-with-lunch-t854480/"
+  },
+  {
+   "ziel": "Phang Nga mit dem Kajak",
+   "fuer": "Höhlen, Abendstimmung und Meeresleuchten",
+   "dauer": "6 bis 7 Stunden, ab mittags",
+   "preis": "ab 3.950 Baht",
+   "wert": 4.9,
+   "anzahl": 742,
+   "wo": "Google",
+   "anbieter": "John Gray’s Sea Canoe",
+   "text": "Los geht es, wenn viele andere Boote schon zurückfahren. Essen, Parkgebühr und Abholung am Hotel sind dabei.",
+   "link": "https://johngray-seacanoe.com/"
+  },
+  {
+   "ziel": "Phang Nga mit dem Schnellboot",
+   "fuer": "Felsen und Inseln in kleiner Gruppe",
+   "dauer": "etwa 8 Stunden, ab 7 Uhr",
+   "preis": "ab 4.830 Baht",
+   "wert": 4.9,
+   "anzahl": 334,
+   "wo": "Viator und Tripadvisor",
+   "anbieter": "Simba Sea Trips",
+   "text": "Höchstens 18 Gäste. Frühstück, Mittagessen, Parkgebühr und Abholung sind dabei.",
+   "link": "https://simbaseatrips.com/tours/phang-nga-bay-tours-james-bond-island/"
+  },
+  {
+   "ziel": "Similan-Inseln",
+   "fuer": "Das klarste Wasser, aber ein langer Tag",
+   "dauer": "10 bis 13 Stunden",
+   "preis": "ab etwa 93 US-Dollar",
+   "wert": 4.6,
+   "anzahl": 1023,
+   "wo": "GetYourGuide",
+   "anbieter": "Love Andaman",
+   "text": "Erst etwa 90 Minuten Bus, dann über eine Stunde Boot. Nur vom 15. Oktober bis 15. Mai offen. Essen, Schnorchelausrüstung und Parkgebühr sind dabei.",
+   "link": "https://www.getyourguide.com/phuket-l32123/from-phuket-or-khaolak-similan-islands-day-trip-t191459/"
+  }
  ],
  "orte": [
   {
@@ -1849,6 +1911,7 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
    ],
    "text": "Garten-Spa an der Wiset Road mit Dampfbad, Sauna, Eisbad und Pool, dazu Massagen für Schultern, Nacken und Rücken. Auch gut an einem Regentag.",
    "praktisch": "Tageseintritt etwa 200 Baht, Handtuch etwa 20 Baht",
+   "regen": true,
    "quellen": [
     [
      "phuket-insider.com",
@@ -1904,7 +1967,401 @@ footer{background:var(--fill)}footer summary{cursor:pointer;font-weight:600;padd
    ],
    "text": "Geschichte des Zinnabbaus in Kathu, eine gute Idee für einen Regentag.",
    "praktisch": "",
+   "regen": true,
    "quellen": []
+  },
+  {
+   "id": "phuket-art-village",
+   "name": "Phuket Art Village",
+   "thai": "",
+   "art": "aktiv",
+   "lat": 7.7883,
+   "lng": 98.3158,
+   "google": 4.6,
+   "anzahl": 259,
+   "suche": "Phuket Art Village Rawai",
+   "zeiten": [
+    "9-21",
+    "9-21",
+    "9-21",
+    "9-21",
+    "9-21",
+    "9-21",
+    "9-21"
+   ],
+   "text": "Ateliers und Galerien im Grünen in Rawai, manches entsteht aus Müll aus dem Meer.",
+   "praktisch": "Eintritt frei",
+   "regen": true,
+   "quellen": [
+    [
+     "Time Out",
+     "https://www.timeout.com/phuket/things-to-do/phukets-best-indoor-activities-this-rainy-season"
+    ],
+    [
+     "phuket-insider.com",
+     "https://phuket-insider.com/en/places/phuket-art-village/"
+    ]
+   ]
+  },
+  {
+   "id": "the-distillery-phuket",
+   "name": "The Distillery Phuket",
+   "thai": "",
+   "art": "aktiv",
+   "lat": 7.8416,
+   "lng": 98.3524,
+   "google": 4.7,
+   "anzahl": 1047,
+   "suche": "The Distillery Phuket Home of Chalong Bay",
+   "zeiten": [
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22"
+   ],
+   "text": "Rumbrennerei Chalong Bay mit Bar. Es gibt Führungen, Verkostungen und Cocktailkurse.",
+   "praktisch": "Cocktailkurs ab 990 Baht, besser vorher buchen",
+   "regen": true,
+   "quellen": [
+    [
+     "Time Out",
+     "https://www.timeout.com/phuket/things-to-do/phukets-best-indoor-activities-this-rainy-season"
+    ],
+    [
+     "phuket-insider.com",
+     "https://phuket-insider.com/en/places/the-distillery-phuket-home-of-chalong-bay/"
+    ]
+   ]
+  },
+  {
+   "id": "kochkurs-bei-chef-vj",
+   "name": "Kochkurs bei Chef VJ",
+   "thai": "",
+   "art": "aktiv",
+   "lat": 7.8197,
+   "lng": 98.3069,
+   "google": 5,
+   "anzahl": 1537,
+   "suche": "Phuket Thai Cooking Class by Chef VJ",
+   "zeiten": [
+    "10-19",
+    "10-19",
+    "10-19",
+    "10-19",
+    "10-19",
+    "10-19",
+    "10-19"
+   ],
+   "text": "Thai-Kochkurs in Kata, vormittags mit Marktbesuch. Gekocht wird in der Gruppe, gegessen danach zusammen.",
+   "praktisch": "Je nach Kurs etwa 60 bis 90 US-Dollar, vorher buchen",
+   "regen": true,
+   "quellen": [
+    [
+     "visitthailandtoday.com",
+     "https://www.visitthailandtoday.com/activities-tours/phuket/phuket-thai-cooking-class-by-chef-vj"
+    ],
+    [
+     "Tripadvisor",
+     "https://www.tripadvisor.com/Attraction_Review-g1210687-d4745654-Reviews-Phuket_Thai_Cooking_Class_by_Chef_VJ-Kata_Beach_Karon_Phuket.html"
+    ]
+   ]
+  },
+  {
+   "id": "peranakan-phuket-museum",
+   "name": "Peranakan Phuket Museum",
+   "thai": "พิพิธภัณฑ์เพอรานากัน ภูเก็ต",
+   "art": "aktiv",
+   "lat": 8.0147,
+   "lng": 98.338,
+   "google": 4.5,
+   "anzahl": 279,
+   "zeiten": [
+    "9-18",
+    "9-18",
+    "9-18",
+    "9-18",
+    "9-18",
+    "9-18",
+    "9-18"
+   ],
+   "text": "Kleidung, Schmuck und Alltag der chinesisch-malaiischen Familien von Phuket. Liegt in Thalang im Norden.",
+   "praktisch": "Eintritt 300 Baht",
+   "regen": true,
+   "quellen": [
+    [
+     "phuket-insider.com",
+     "https://phuket-insider.com/en/places/peranakan-phuket-museum"
+    ]
+   ]
+  },
+  {
+   "id": "mahasamutr",
+   "name": "Mahasamutr",
+   "thai": "",
+   "art": "bar",
+   "lat": 7.7774,
+   "lng": 98.2995,
+   "google": 4.7,
+   "anzahl": 328,
+   "suche": "Mahasamutr Seaview Sunset Bar Nai Harn Phuket",
+   "zeiten": [
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22"
+   ],
+   "text": "Terrasse über Nai Harn mit freiem Blick aufs Meer. Cocktails und Thai-Küche.",
+   "praktisch": "Zum Sonnenuntergang rechtzeitig da sein",
+   "gruppe": "sonne",
+   "quellen": [
+    [
+     "phuket-insider.com",
+     "https://phuket-insider.com/en/places/mahasamutr-seaview-sunset-bar-restaurant/"
+    ]
+   ]
+  },
+  {
+   "id": "tree-bay-clubhouse",
+   "name": "Tree Bay Clubhouse",
+   "thai": "",
+   "art": "bar",
+   "lat": 7.7985,
+   "lng": 98.2993,
+   "google": 4.7,
+   "anzahl": 2611,
+   "suche": "Tree Bay Clubhouse Phuket",
+   "zeiten": [
+    "12-23",
+    "12-23",
+    "12-23",
+    "12-23",
+    "12-23",
+    "12-23",
+    "12-23"
+   ],
+   "text": "Zwei Ebenen über der Küste bei Kata Noi: oben Bar mit DJ, unten ruhiger zum Essen.",
+   "praktisch": "Ab etwa 1.000 Baht pro Person, gegen 17 Uhr kommen oder reservieren",
+   "gruppe": "sonne",
+   "quellen": [
+    [
+     "phuket-insider.com",
+     "https://phuket-insider.com/en/places/tree-bay-clubhouse/"
+    ]
+   ]
+  },
+  {
+   "id": "the-sundeck",
+   "name": "The Sundeck",
+   "thai": "",
+   "art": "bar",
+   "lat": 7.8103,
+   "lng": 98.3021,
+   "google": 4.5,
+   "anzahl": 1101,
+   "suche": "The Sundeck Phuket Kata Noi",
+   "zeiten": [
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22"
+   ],
+   "text": "Dachterrasse über Kata Noi mit Cocktails und Mittelmeerküche.",
+   "praktisch": "Zum Sonnenuntergang reservieren",
+   "gruppe": "sonne",
+   "quellen": [
+    [
+     "phuket-insider.com",
+     "https://phuket-insider.com/en/places/the-sundeck/"
+    ]
+   ]
+  },
+  {
+   "id": "ska-bar",
+   "name": "Ska Bar",
+   "thai": "",
+   "art": "bar",
+   "lat": 7.8137,
+   "lng": 98.2983,
+   "google": 4.4,
+   "anzahl": 1474,
+   "suche": "SKA BAR Kata seafood Restaurant Phuket",
+   "zeiten": [
+    "10-1",
+    "10-1",
+    "10-1",
+    "10-1",
+    "10-1",
+    "10-1",
+    "10-1"
+   ],
+   "text": "Tische im Sand am südlichen Ende von Kata Beach, dazu Reggae. Entspannt bis spät.",
+   "praktisch": "",
+   "gruppe": "sonne",
+   "quellen": [
+    [
+     "phuket-insider.com",
+     "https://phuket-insider.com/en/places/ska-bar-kata-seafood-restaurant/"
+    ]
+   ]
+  },
+  {
+   "id": "coconut-at-rawai-beach",
+   "name": "Coconut at Rawai Beach",
+   "thai": "",
+   "art": "bar",
+   "lat": 7.771,
+   "lng": 98.3194,
+   "google": 4.4,
+   "anzahl": 429,
+   "suche": "Coconut at Rawai Beach Phuket",
+   "zeiten": [
+    "15-1",
+    "15-1",
+    "15-1",
+    "15-1",
+    "15-1",
+    "15-1",
+    "15-1"
+   ],
+   "text": "Bar an der Uferstraße von Rawai. Jeden Abend spielt eine Band, auch Musikwünsche.",
+   "praktisch": "",
+   "gruppe": "musik",
+   "quellen": [
+    [
+     "phuket-insider.com",
+     "https://phuket-insider.com/en/places/coconut-at-rawai-beach/"
+    ]
+   ]
+  },
+  {
+   "id": "paradise-beach-bar",
+   "name": "Paradise Beach Bar",
+   "thai": "",
+   "art": "bar",
+   "lat": 7.7634,
+   "lng": 98.3128,
+   "google": 4.5,
+   "anzahl": 430,
+   "suche": "Paradise Beach Bar Rawai Phuket",
+   "zeiten": [
+    "11-21",
+    "11-21",
+    "11-21",
+    "11-21",
+    "11-21",
+    "11-21",
+    "11-21"
+   ],
+   "text": "Am Wasser südlich von Rawai, mit überdachten Plätzen. Livemusik in kleiner Runde.",
+   "praktisch": "Livemusik sonntags und montags",
+   "gruppe": "musik",
+   "quellen": [
+    [
+     "phuket-insider.com",
+     "https://phuket-insider.com/en/places/paradise-beach-bar/"
+    ]
+   ]
+  },
+  {
+   "id": "back-cat-s-bar",
+   "name": "Back Cat’s Bar",
+   "thai": "",
+   "art": "bar",
+   "lat": 7.8254,
+   "lng": 98.2974,
+   "google": 4.7,
+   "anzahl": 171,
+   "suche": "Back Cat's Bar Kata Beach Phuket",
+   "zeiten": [
+    "17-2",
+    "17-2",
+    "17-2",
+    "17-2",
+    "17-2",
+    "17-2",
+    "17-2"
+   ],
+   "text": "Rockklassiker live in Kata, dazu Billard, Darts und Tischtennis. Es wird laut.",
+   "praktisch": "Band meist 21 bis 1 Uhr",
+   "gruppe": "musik",
+   "quellen": [
+    [
+     "phuket-insider.com",
+     "https://phuket-insider.com/en/places/back-cats-bar/"
+    ]
+   ]
+  },
+  {
+   "id": "bebop-live-music-bar",
+   "name": "Bebop Live Music Bar",
+   "thai": "",
+   "art": "bar",
+   "lat": 7.8839,
+   "lng": 98.3875,
+   "google": 4.7,
+   "anzahl": 495,
+   "suche": "Bebop Live Music Bar Phuket",
+   "zeiten": [
+    "18-24",
+    "18-24",
+    "18-24",
+    "18-24",
+    "18-24",
+    "15-24",
+    "15-24"
+   ],
+   "text": "Jazz, Soul und Blues im ersten Stock in der Altstadt.",
+   "praktisch": "Die Hausband beginnt gegen 21 Uhr",
+   "gruppe": "musik",
+   "quellen": [
+    [
+     "visitthailandtoday.com",
+     "https://www.visitthailandtoday.com/guides/phuket-nightlife"
+    ],
+    [
+     "phuket101.net",
+     "https://www.phuket101.net/best-live-music-bars-in-phuket/"
+    ]
+   ]
+  },
+  {
+   "id": "ther",
+   "name": "Ther",
+   "thai": "เธอ",
+   "art": "bar",
+   "lat": 7.879,
+   "lng": 98.3978,
+   "google": 4.6,
+   "anzahl": 634,
+   "suche": "Ther เธอ Phuket Ongsimphai Road",
+   "zeiten": [
+    "18-2",
+    "18-2",
+    "18-2",
+    "18-2",
+    "18-2",
+    "18-2",
+    "18-2"
+   ],
+   "text": "Kneipe in der Stadt mit thailändischer Livemusik.",
+   "praktisch": "",
+   "gruppe": "musik",
+   "beliebt": "Das Publikum kommt überwiegend von der Insel",
+   "quellen": [
+    [
+     "visitthailandtoday.com",
+     "https://www.visitthailandtoday.com/guides/phuket-nightlife"
+    ]
+   ]
   },
   {
    "id": "kap-promthep",
@@ -2428,8 +2885,8 @@ const D=JSON.parse(document.getElementById("trip-data").textContent),G=JSON.pars
 const $=i=>document.getElementById(i),P=D.orte,by=Object.fromEntries(P.map(p=>[p.id,p]));
 // Als eigene Webseite gibt es zusätzlich Offline-Betrieb, Standort, Vorhersage und Teilen per Link.
 const WEB=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
-const ART={strand:"Strände",essen:"Essen",cafe:"Cafés",aktiv:"Ausflüge",blick:"Aussicht",markt:"Märkte",massage:"Massagen"},RAWAI=[7.7745,98.3265],GRP={frueh:"Frühstück und Nudeln",thai:"Thai-Küche",fisch:"Fisch und Meeresfrüchte",abend:"Für den Abend"},NUR={fav:"Aods Favoriten",auf:"Jetzt offen",thai:"Bei Thais beliebt",merk:"Gemerkt"},SORT={nah:"Nah an Rawai",gut:"Beste Bewertung",viel:"Meiste Bewertungen"};
-const SYM={strand:"M12 4v16M4 12a8 8 0 0 1 16 0zM8 20h8",essen:"M8 4v16M5 4v4a3 3 0 0 0 6 0V4M17 20V4c-3 1-4 4-4 9h4",cafe:"M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M9 3v3M12.500 3v3",aktiv:"M3 15h18l-3 5H6zM12 15V4l6 8h-6",blick:"M2.500 19l6.500-11 4.500 7 2-3 6 7zM17.500 6v.1",massage:"M12 20c-5 0-9-3-9-8 3 0 5 1 6 3 0-4 1-7 3-10 2 3 3 6 3 10 1-2 3-3 6-3 0 5-4 8-9 8z",markt:"M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"},STERN="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z",HERZ="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11z";
+const ART={strand:"Strände",essen:"Essen",cafe:"Cafés",aktiv:"Ausflüge",blick:"Aussicht",markt:"Märkte",massage:"Massagen",bar:"Bars"},RAWAI=[7.7745,98.3265],GRP={frueh:"Frühstück und Nudeln",thai:"Thai-Küche",fisch:"Fisch und Meeresfrüchte",abend:"Für den Abend",sonne:"Zum Sonnenuntergang",musik:"Livemusik"},NUR={fav:"Aods Favoriten",auf:"Jetzt offen",thai:"Bei Thais beliebt",regen:"Gut bei Regen",merk:"Gemerkt"},SORT={nah:"Nah an Rawai",gut:"Beste Bewertung",viel:"Meiste Bewertungen"};
+const SYM={bar:"M4 5h16l-8 8zM12 13v7M8 20h8M15 5l2-3",strand:"M12 4v16M4 12a8 8 0 0 1 16 0zM8 20h8",essen:"M8 4v16M5 4v4a3 3 0 0 0 6 0V4M17 20V4c-3 1-4 4-4 9h4",cafe:"M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M9 3v3M12.500 3v3",aktiv:"M3 15h18l-3 5H6zM12 15V4l6 8h-6",blick:"M2.500 19l6.500-11 4.500 7 2-3 6 7zM17.500 6v.1",massage:"M12 20c-5 0-9-3-9-8 3 0 5 1 6 3 0-4 1-7 3-10 2 3 3 6 3 10 1-2 3-3 6-3 0 5-4 8-9 8z",markt:"M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"},STERN="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z",HERZ="M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11z";
 const ai=a=>`<span class="ai" style="background:var(--${a})"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${SYM[a]||STERN}"/></svg></span>`;
 const e=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const load=()=>{try{return JSON.parse(localStorage.getItem("phuket-merk"))||[]}catch{return[]}};
@@ -2553,14 +3010,14 @@ function malen(){
 const satz=()=>{$("map").classList.toggle("sat",sat);const b=$("satan");b.firstChild.textContent=sat?"Karte":"Satellit";b.setAttribute("aria-label",sat?"Zur Karte wechseln":"Zum Satellitenbild wechseln");b.style.backgroundImage=sat?"linear-gradient(120deg,#a5dbe4 38%,#ffe08a 38% 44%,#cbe2b6 44%)":"url(karte/mini.webp)";$("masstab").querySelector("span").textContent=sat?"© Copernicus Sentinel":"© OpenStreetMap"};satz();
 $("satan").onclick=()=>{sat=!sat;try{localStorage.setItem("phuket-sat",+sat)}catch{}satz();frisch()};
 NACHT.addEventListener("change",frisch);new MutationObserver(frisch).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-const passt=p=>(!art||p.art===art)&&(!grp||p.gruppe===grp)&&[...nur].every(n=>n==="fav"?p.fav:n==="auf"?offen(p)?.auf:n==="thai"?p.beliebt:merk.has(p.id));
+const passt=p=>(!art||p.art===art)&&(!grp||p.gruppe===grp)&&[...nur].every(n=>n==="fav"?p.fav:n==="auf"?offen(p)?.auf:n==="thai"?p.beliebt:n==="regen"?p.regen:merk.has(p.id));
 const zeig=()=>{const s=$("q").value.trim().toLowerCase();return P.filter(p=>passt(p)&&(!s||[p.name,p.thai,p.text,p.praktisch,ART[p.art],GRP[p.gruppe]].join(" ").toLowerCase().includes(s))).sort(ORD[sort])};
 const orteN=n=>n===1?"1 Ort":n+" Orte";
 const zeile=p=>`<button class="zeile" data-ort="${p.id}"><div>${kopf(p)}<span>${stern(p)}${offen(p)?` &nbsp;${status(p)}`:""}</span><span class="k">${e(p.text)}</span></div>${klein(p)}</button>`;
 const taste=(d,w,n,an)=>`<button data-${d}="${w}" aria-pressed="${!!an}">${n}</button>`;
-function liste(){const L=zeig(),k=nur.size+(sort!=="nah")+(["cafe","aktiv","markt","massage"].includes(art)?1:0);
+function liste(){const L=zeig(),k=nur.size+(sort!=="nah")+(["cafe","aktiv","markt","massage","bar"].includes(art)?1:0);
  $("zahl").textContent=orteN(L.length)+(art?" · "+ART[art]:"");if(sel)$("zahl").textContent=ART[by[sel].art];$("fn").textContent=k?`Filter (${k})`:"Filter";$("fzu").textContent=orteN(L.length)+" anzeigen";
- if(!sel){const G=art==="essen"&&!grp&&!$("q").value?Object.keys(GRP):null;inh.innerHTML=!L.length?`<p style="padding:14px 0">Kein Ort passt zu dieser Auswahl.</p><button data-weg>Filter zurücksetzen</button>`:G?G.map(g=>{const l=L.filter(p=>p.gruppe===g);return l.length?`<h2>${GRP[g]}</h2>${l.map(zeile).join("")}`:""}).join(""):L.map(zeile).join("")}
+ if(!sel){const G=(art==="essen"||art==="bar")&&!grp&&!$("q").value?Object.keys(GRP):null;inh.innerHTML=!L.length?`<p style="padding:14px 0">Kein Ort passt zu dieser Auswahl.</p><button data-weg>Filter zurücksetzen</button>`:G?G.map(g=>{const l=L.filter(p=>p.gruppe===g);return l.length?`<h2>${GRP[g]}</h2>${l.map(zeile).join("")}`:""}).join(""):L.map(zeile).join("")}
  $("chips").innerHTML=art==="essen"?taste("art","essen",ai("essen")+"Essen ×",1)+Object.entries({frueh:"Frühstück",thai:"Thai-Küche",fisch:"Fisch",abend:"Abend"}).map(([g,n])=>taste("grp",g,n,g===grp)).join(""):["strand","essen","blick"].map(a=>taste("art",a,ai(a)+ART[a],a===art)).join("")+taste("nur","fav",ai("sun").replace('">',';color:#2b2000">')+"Favoriten",nur.has("fav"));
  $("wart").innerHTML=Object.entries(ART).map(([a,n])=>taste("art",a,n,a===art)).join("");$("wnur").innerHTML=Object.entries(NUR).map(([a,n])=>taste("nur",a,n,nur.has(a))).join("");$("wsort").innerHTML=Object.entries(SORT).map(([a,n])=>taste("sort",a,n,a===sort)).join("")}
 const neu=()=>{if(sel)return geh("orte");liste();inh.scrollTop=0;alle(zeig(),.05)};
@@ -2587,6 +3044,8 @@ if(D.titelfoto){$("hbild").src="fotos/"+D.titelfoto.datei;$("hbild").hidden=fals
 $("kat").innerHTML=Object.entries(ART).map(([a,n])=>{const f=D.kacheln[a];return`<button data-kat="${a}" class="${f?"mit":""}">${f?`<img src="fotos/${f}" alt="" loading="lazy">`:ai(a)}<b>${n==="Aussicht"?"Aussicht und Tempel":n}</b><span>${orteN(P.filter(p=>p.art===a).length)}</span></button>`}).join("");
 $("favs").innerHTML=favs.map(kachel).join("");
 $("tipps").innerHTML=P.filter(p=>p.beliebt&&!p.fav&&p.anzahl>=200&&["essen","markt","strand"].includes(p.art)).sort(ORD.gut).slice(0,6).map(p=>`<li>${zeile(p)}</li>`).join("");
+$("regen").innerHTML=P.filter(p=>p.regen).map(p=>`<li>${zeile(p)}</li>`).join("");
+$("touren").innerHTML=D.touren.map(t=>`<article><h3>${e(t.ziel)}</h3><p class="k">${e(t.fuer)}</p><p class="eck">${e(t.preis)} · ${e(t.dauer)}</p><p>${e(t.text)}</p><p><span class="st"><i>★</i> ${t.wert.toFixed(1).replace(".",",")} <small>(${zahl(t.anzahl)}, ${e(t.wo)})</small></span></p><p><a href="${e(t.link)}" target="_blank" rel="noopener">${e(t.anbieter)}</a></p></article>`).join("");
 $("allethai").textContent=`Alle ${P.filter(p=>p.beliebt).length} Orte ansehen, die Thais mögen`;
 {const F=[...new Map([D.titelfoto,...P.map(p=>p.foto),...(D.weitereFotos||[])].filter(Boolean).map(f=>[f.quelle,f])).values()];$("credits").parentElement.hidden=!F.length;$("credits").innerHTML=F.map(f=>`<li>${e(f.alt||"")}. ${nachweis(f)}, zugeschnitten und verkleinert</li>`).join("")}
 $("termine").innerHTML=D.termine.map(t=>`<dt>${e(t[0])}</dt><dd>${e(t[1])}</dd>`).join("");

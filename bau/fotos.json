@@ -201,6 +201,14 @@
    "lizenz": "CC BY 2.0",
    "lizenzUrl": "https://creativecommons.org/licenses/by/2.0",
    "quelle": "https://commons.wikimedia.org/wiki/File:Classical_Thai_Massage_at_Tara_Angkor_Hotel_(5918685202).jpg"
+  },
+  {
+   "datei": "bars.jpg",
+   "alt": "Segelboote zum Sonnenuntergang vor Nai Harn",
+   "urheber": "Phuket@photographer.net",
+   "lizenz": "CC BY 2.0",
+   "lizenzUrl": "https://creativecommons.org/licenses/by/2.0",
+   "quelle": "https://commons.wikimedia.org/wiki/File:Sunset_at_Nai_Harn_beach,_Phuket,_Thailand_01.jpg"
   }
  ],
  "kacheln": {
@@ -210,6 +218,7 @@
   "aktiv": "racha-yai.jpg",
   "blick": "samet-nangshe.jpg",
   "markt": "lard-yai-sonntagsmarkt.jpg",
-  "massage": "massage.jpg"
+  "massage": "massage.jpg",
+  "bar": "bars.jpg"
  }
 }
